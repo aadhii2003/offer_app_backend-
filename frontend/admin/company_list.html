@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Companies - OFFER SHOWING ADMIN</title>
+    <link rel="stylesheet" href="/admin-frontend/styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- Mobile Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-text">OFFER SHOWING</div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <div class="menu-header">Main</div>
+                <a href="dashboard.html" class="menu-item" id="menu-dashboard">
+                    <span class="menu-icon"><i class="fas fa-chart-pie"></i></span> Overview
+                </a>
+
+                <div class="menu-header">Companies</div>
+                <a href="company_list.html" class="menu-item active" id="menu-companies-list">
+                    <span class="menu-icon"><i class="fas fa-list"></i></span> All Companies
+                </a>
+                <a href="company_add.html" class="menu-item" id="menu-companies-add">
+                    <span class="menu-icon"><i class="fas fa-plus-circle"></i></span> Register Company
+                </a>
+                <a href="company_registrations.html" class="menu-item" id="menu-registrations">
+                    <span class="menu-icon"><i class="fas fa-file-signature"></i></span> Requests
+                </a>
+
+                <div class="menu-header">Subscriptions</div>
+                <a href="subscription_plans.html" class="menu-item" id="menu-subs-plans">
+                    <span class="menu-icon"><i class="fas fa-gem"></i></span> Plan Management
+                </a>
+                <a href="subscription_assign.html" class="menu-item" id="menu-subs-assign">
+                    <span class="menu-icon"><i class="fas fa-user-check"></i></span> Assign Plans
+                </a>
+
+                <div class="menu-header">Content</div>
+                <a href="categories.html" class="menu-item" id="menu-categories">
+                    <span class="menu-icon"><i class="fas fa-tags"></i></span> Categories
+                </a>
+            </nav>
+
+            <div class="user-profile-section">
+                <button id="logout" class="logout-btn">
+                    <span><i class="fas fa-sign-out-alt"></i> Log Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="header-bar">
+                <div style="display: flex; align-items: center;">
+                    <button class="mobile-menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+                    <h1 class="page-title">Registered Companies</h1>
+                </div>
+
+                <div class="user-info">
+                    <div style="text-align: right; display: none; margin-right: 10px;" class="d-md-block">
+                        <div style="font-size: 0.9rem; font-weight: 500;">admin@d4d.com</div>
+                        <div style="font-size: 0.75rem; color: var(--success);">Online</div>
+                    </div>
+                    <div class="user-avatar">AD</div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content fade-in">
+
+                <!-- Stats -->
+                <div class="stats-container" id="statsContainer">
+                    <div class="stat-card">
+                        <div class="stat-icon blue"><i class="fas fa-building"></i></div>
+                        <div class="stat-info">
+                            <h3 id="totalCompanies">0</h3>
+                            <p>Total Companies</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green"><i class="fas fa-check-circle"></i></div>
+                        <div class="stat-info">
+                            <h3 id="activeCompanies">0</h3>
+                            <p>Active Companies</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon red"><i class="fas fa-times-circle"></i></div>
+                        <div class="stat-info">
+                            <h3 id="inactiveCompanies">0</h3>
+                            <p>Inactive</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple"><i class="fas fa-globe"></i></div>
+                        <div class="stat-info">
+                            <h3 id="countriesCount">0</h3>
+                            <p>Countries</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="manage-card">
+                    <div
+                        style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem;">
+                        <h3 style="margin:0;"><i class="fas fa-list"
+                                style="color:var(--primary); margin-right:10px;"></i> Registered Companies</h3>
+                        <div style="display:flex; gap:10px; flex:1; justify-content:flex-end; min-width:280px;">
+                            <input type="text" id="companySearch" class="form-control" placeholder="Search companies..."
+                                style="max-width:300px; margin:0;">
+                            <a href="company_add.html" class="btn-primary" style="width:auto; padding:0.5rem 1rem;"><i
+                                    class="fas fa-plus"></i> <span class="d-md-block">Add New</span></a>
+                        </div>
+                    </div>
+                    <div id="compList" class="items-list">Loading companies...</div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="/admin-frontend/app.js"></script>
+    <script>
+        // Mobile menu logic
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('open');
+            if (sidebar.classList.contains('open')) {
+                overlay.style.display = 'block';
+            } else {
+                overlay.style.display = 'none';
+            }
+        }
+
+        menuToggle?.addEventListener('click', toggleSidebar);
+        overlay?.addEventListener('click', toggleSidebar);
+
+        const token = localStorage.getItem('d4d_token');
+        if (!token) window.location.href = '/admin-frontend/';
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.innerText = text;
+            return div.innerHTML;
+        }
+
+        // Load statistics
+        async function loadStats() {
+            try {
+                const res = await fetch('/admin/companies', { headers: { Authorization: 'Bearer ' + token } });
+                const companies = await res.json();
+                if (!res.ok || !Array.isArray(companies)) throw new Error();
+
+                document.getElementById('totalCompanies').textContent = companies.length;
+                const activeCount = companies.filter(c => c.is_active).length;
+                document.getElementById('activeCompanies').textContent = activeCount;
+                document.getElementById('inactiveCompanies').textContent = companies.length - activeCount;
+                const countries = [...new Set(companies.map(c => c.country).filter(Boolean))];
+                document.getElementById('countriesCount').textContent = countries.length;
+            } catch (err) { }
+        }
+
+        let allCompanies = [];
+
+        async function loadCompanies() {
+            const list = document.getElementById('compList');
+            list.innerHTML = '<p style="color:var(--text-muted); text-align:center; padding:2rem;"><i class="fas fa-spinner fa-spin fa-2x"></i></p>';
+
+            try {
+                const res = await fetch('/admin/companies', { headers: { Authorization: 'Bearer ' + token } });
+                allCompanies = await res.json();
+                if (!res.ok || !Array.isArray(allCompanies)) throw new Error();
+                renderCompanies(allCompanies);
+            } catch {
+                list.innerHTML = '<p style="color:var(--error); text-align:center; padding:2rem;">Failed to load companies.</p>';
+            }
+        }
+
+        function renderCompanies(companies) {
+            const list = document.getElementById('compList');
+            if (companies.length === 0) {
+                list.innerHTML = '<p class="text-center" style="color:var(--text-muted); padding:2rem;">No companies found.</p>';
+                return;
+            }
+
+            list.innerHTML = '';
+            companies.forEach(c => {
+                const item = document.createElement('div');
+                item.className = 'item';
+                item.innerHTML = `
+          <div class="item-info">
+            <div class="item-name">${escapeHtml(c.name)}</div>
+            <div class="item-details" style="display:flex; gap:1.5rem; flex-wrap:wrap;">
+                <span><i class="fas fa-envelope"></i> ${escapeHtml(c.email)}</span>
+                ${c.country ? `<span><i class="fas fa-map-marker-alt"></i> ${escapeHtml(c.country)}${c.location ? `, ${escapeHtml(c.location)}` : ''}</span>` : ''}
+                ${c.subscription ? `<span><i class="fas fa-gem"></i> ${escapeHtml(c.subscription.plan_name)}</span>` : ''}
+            </div>
+          </div>
+          <div class="item-actions" style="display:flex; gap:8px; align-items:center;">
+            <span class="status-badge ${c.is_active ? 'status-active' : 'status-pending'}">
+              ${c.is_active ? 'Active' : 'Disabled'}
+            </span>
+            <button onclick="viewCompanyDetails(${c.id})" 
+                    class="btn-primary" style="padding:0.4rem 0.8rem; font-size:0.8rem; background:var(--bg-input); color:var(--text-main); border:1px solid var(--border-color);">
+              View Profile
+            </button>
+            <button onclick="toggleStatus(${c.id}, ${!c.is_active})" 
+                    class="btn-primary" 
+                    style="background:${c.is_active ? 'var(--error)' : 'var(--success)'}; padding:0.4rem 0.8rem; font-size:0.8rem; width:auto;">
+              ${c.is_active ? 'Disable' : 'Enable'}
+            </button>
+          </div>
+        `;
+                list.appendChild(item);
+            });
+        }
+
+        document.getElementById('companySearch').addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            const filtered = allCompanies.filter(c =>
+                c.name.toLowerCase().includes(query) ||
+                c.email.toLowerCase().includes(query) ||
+                (c.country && c.country.toLowerCase().includes(query))
+            );
+            renderCompanies(filtered);
+        });
+
+        async function toggleStatus(id, activate) {
+            if (!confirm(`Are you sure you want to ${activate ? 'ENABLE' : 'DISABLE'} this company?`)) return;
+            try {
+                const res = await fetch(`/admin/companies/${id}/status`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+                    body: JSON.stringify({ is_active: activate })
+                });
+                if (!res.ok) throw new Error();
+                loadCompanies();
+                loadStats();
+            } catch (e) {
+                alert('Error updating status');
+            }
+        }
+
+        function viewCompanyDetails(companyId) {
+            window.location.href = `company_details.html?id=${companyId}`;
+        }
+
+        // Load initial data
+        loadCompanies();
+        loadStats();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Category Image Upload</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .form-group { margin-bottom: 15px; }
+        .form-control { width: 100%; padding: 8px; margin-top: 5px; }
+        .btn { padding: 10px 20px; background: #007bff; color: white; border: none; cursor: pointer; }
+        .preview { margin-top: 10px; }
+        .preview img { max-width: 100px; max-height: 100px; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Test Category Image Upload</h1>
+    
+    <form id="testForm">
+        <div class="form-group">
+            <label>Category Name:</label>
+            <input type="text" id="cat_name" class="form-control" placeholder="Enter category name" required>
+        </div>
+        
+        <div class="form-group">
+            <label>Category Image:</label>
+            <input type="file" id="cat_image" class="form-control" accept="image/*">
+            <div id="cat_image_preview" class="preview" style="display: none;">
+                <img src="" alt="Preview">
+            </div>
+        </div>
+        
+        <button type="submit" class="btn">Test Upload</button>
+    </form>
+    
+    <div id="result" style="margin-top: 20px;"></div>
+
+    <script>
+        // Image preview functionality
+        document.getElementById('cat_image').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            const preview = document.getElementById('cat_image_preview');
+            const img = preview.querySelector('img');
+            
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    img.src = e.target.result;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            } else {
+                preview.style.display = 'none';
+            }
+        });
+
+        // Form submission test
+        document.getElementById('testForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const result = document.getElementById('result');
+            result.innerHTML = 'Testing...';
+            
+            try {
+                const name = document.getElementById('cat_name').value;
+                const imageFile = document.getElementById('cat_image').files[0];
+                
+                // Test data structure
+                const testData = {
+                    name: name,
+                    hasImage: !!imageFile,
+                    imageName: imageFile ? imageFile.name : 'None'
+                };
+                
+                result.innerHTML = `
+                    <h3>Test Results:</h3>
+                    <p><strong>Category Name:</strong> ${testData.name}</p>
+                    <p><strong>Has Image:</strong> ${testData.hasImage}</p>
+                    <p><strong>Image Name:</strong> ${testData.imageName}</p>
+                    <p style="color: green;">✅ Form data structure is correct!</p>
+                `;
+                
+            } catch (error) {
+                result.innerHTML = `<p style="color: red;">Error: ${error.message}</p>`;
+            }
+        });
+    </script>
+</body>
+</html>

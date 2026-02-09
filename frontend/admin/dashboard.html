@@ -1,87 +1,387 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Admin Dashboard - D4D</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - OFFER SHOWING ADMIN</title>
   <link rel="stylesheet" href="/admin-frontend/styles.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
+
 <body class="dashboard-page">
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
   <div class="dashboard-container">
-    <!-- Sidebar -->
-    <div class="sidebar">
+    <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
-        <h2>D4D Admin</h2>
+        <div class="logo-text">OFFER SHOWING</div>
       </div>
-      <div class="sidebar-menu">
-        <div class="menu-item active">📊 Dashboard</div>
-        <div class="menu-item">🏢 Companies</div>
-        <div class="menu-item">📂 Categories</div>
-      </div>
-      <div style="padding: 1.5rem; margin-top: auto; border-top: 1px solid #334155;">
-        <button id="logout" style="width: 100%;">Logout</button>
-      </div>
-    </div>
 
-    <!-- Main Content -->
-    <div class="main-content">
-      <div class="header-bar">
-        <h1 class="page-title">Admin Dashboard</h1>
-        <div class="user-menu">
-          <span id="userEmail">Admin</span>
+      <nav class="sidebar-menu">
+        <div class="menu-header">Main</div>
+        <a href="dashboard.html" class="menu-item active" id="menu-dashboard">
+          <span class="menu-icon"><i class="fas fa-chart-pie"></i></span> Overview
+        </a>
+
+        <div class="menu-header">Companies</div>
+        <a href="company_list.html" class="menu-item" id="menu-companies-list">
+          <span class="menu-icon"><i class="fas fa-list"></i></span> All Companies
+        </a>
+        <a href="company_add.html" class="menu-item" id="menu-companies-add">
+          <span class="menu-icon"><i class="fas fa-plus-circle"></i></span> Register Company
+        </a>
+        <a href="company_registrations.html" class="menu-item" id="menu-registrations">
+          <span class="menu-icon"><i class="fas fa-file-signature"></i></span> Requests
+        </a>
+
+        <div class="menu-header">Subscriptions</div>
+        <a href="subscription_plans.html" class="menu-item" id="menu-subs-plans">
+          <span class="menu-icon"><i class="fas fa-gem"></i></span> Plan Management
+        </a>
+        <a href="subscription_assign.html" class="menu-item" id="menu-subs-assign">
+          <span class="menu-icon"><i class="fas fa-user-check"></i></span> Assign Plans
+        </a>
+
+        <div class="menu-header">Content</div>
+        <a href="categories.html" class="menu-item" id="menu-categories">
+          <span class="menu-icon"><i class="fas fa-tags"></i></span> Categories
+        </a>
+        
+        <a href="profile.html" class="menu-item" id="menu-profile">
+          <span class="menu-icon"><i class="fas fa-user"></i></span> Profile
+        </a>
+      </nav>
+
+      <div class="user-profile-section">
+        <button id="logout" class="logout-btn">
+          <span><i class="fas fa-sign-out-alt"></i> Log Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="header-bar">
+        <div style="display: flex; align-items: center;">
+          <button class="mobile-menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+          <h1 class="page-title">Executive Overview</h1>
+        </div>
+        <div class="user-info">
+          <div style="text-align: right; margin-right: 10px;" class="d-md-block">
+            <div style="font-size: 0.9rem; font-weight: 500;">admin@d4d.com</div>
+            <div style="font-size: 0.75rem; color: var(--success);">Online</div>
+          </div>
+          <a href="profile.html" style="text-decoration: none; color: inherit;">
+            <div class="user-avatar">AD</div>
+          </a>
+        </div>
+      </header>
+
+      <div class="page-content fade-in">
+        <!-- Stats Grid -->
+        <div class="stats-container">
+          <div class="stat-card">
+            <div class="stat-icon blue"><i class="fas fa-building"></i></div>
+            <div class="stat-info">
+              <h3 id="statTotalCompanies">0</h3>
+              <p>Total Companies</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green"><i class="fas fa-bullhorn"></i></div>
+            <div class="stat-info">
+              <h3 id="statTotalOffers">0</h3>
+              <p>Live Offers</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon red"><i class="fas fa-play-circle"></i></div>
+            <div class="stat-info">
+              <h3 id="statTotalReels">0</h3>
+              <p>Discovery Reels</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon purple"><i class="fas fa-gem"></i></div>
+            <div class="stat-info">
+              <h3 id="statActiveSubs">0</h3>
+              <p>Active Subscriptions</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="management-grid grid-2-1" style="margin-bottom: 2rem;">
+          <!-- Growth Chart -->
+          <div class="manage-card">
+            <h3 style="display:flex; justify-content:space-between; align-items:center;">
+              <span><i class="fas fa-chart-line"></i> Business Analytics</span>
+              <span style="font-size:0.75rem; color:var(--text-muted);" class="d-md-block">Daily Offers & Requests</span>
+            </h3>
+            <div style="padding: 1rem; height: 300px;">
+              <canvas id="growthChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Category Distribution -->
+          <div class="manage-card">
+            <h3><i class="fas fa-th-large"></i> Category Split</h3>
+            <div id="catDistList" class="items-list" style="max-height: 300px; overflow-y: auto;">
+              <p class="text-muted text-center" style="padding:2rem;">Loading distribution...</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="management-grid">
+          <!-- Pending Registrations -->
+          <div class="manage-card">
+            <h3 style="display:flex; justify-content:space-between; align-items:center;">
+              <span><i class="fas fa-clock"></i> Pending Approvals</span>
+              <a href="company_registrations.html"
+                style="font-size:0.8rem; color:var(--primary); text-decoration:none;">Manage All &rarr;</a>
+            </h3>
+            <div id="pendingRegs" class="items-list" style="min-height:200px;">
+              <div style="padding: 3rem; text-align: center; color: var(--text-muted);"><i
+                  class="fas fa-spinner fa-spin fa-2x"></i></div>
+            </div>
+          </div>
+
+          <!-- Quick Access Cards -->
+          <div class="manage-card">
+            <h3><i class="fas fa-star"></i> Quick Access</h3>
+            <div class="stats-container" style="gap:10px;">
+              <a href="company_add.html" class="btn-primary"
+                style="height: 100px; flex-direction: column; font-size: 0.85rem; text-decoration:none; background:var(--bg-card); color:var(--text-main); border:1px solid var(--border-color);">
+                <i class="fas fa-plus" style="margin-bottom:8px;"></i> Register
+              </a>
+              <a href="subscription_assign.html" class="btn-primary"
+                style="height: 100px; flex-direction: column; font-size: 0.85rem; text-decoration:none; background:var(--bg-card); color:var(--text-main); border:1px solid var(--border-color);">
+                <i class="fas fa-credit-card" style="margin-bottom:8px;"></i> Plans
+              </a>
+              <a href="categories.html" class="btn-primary"
+                style="height: 100px; flex-direction: column; font-size: 0.85rem; text-decoration:none; background:var(--bg-card); color:var(--text-main); border:1px solid var(--border-color);">
+                <i class="fas fa-tags" style="margin-bottom:8px;"></i> Tags
+              </a>
+              <a href="company_list.html" class="btn-primary"
+                style="height: 100px; flex-direction: column; font-size: 0.85rem; text-decoration:none; background:var(--bg-card); color:var(--text-main); border:1px solid var(--border-color);">
+                <i class="fas fa-search" style="margin-bottom:8px;"></i> Explore
+              </a>
+            </div>
+          </div>
         </div>
       </div>
-
-      <div class="page-content">
-          <div id="managementView">
-          <!-- Stats -->
-          <div class="management-grid">
-          <!-- Companies Section -->
-          <div class="manage-card">
-            <h3>Registered Companies</h3>
-            <div id="companiesList" class="items-list">Loading...</div>
-            
-            <h3 style="margin-top: 2rem;">Register New Company</h3>
-            <form id="companyForm">
-              <input type="text" class="form-control" id="c_name" placeholder="Company name" required />
-              <input type="email" class="form-control" id="c_email" placeholder="Login email" required />
-              <input type="password" class="form-control" id="c_password" placeholder="Password" required />
-              <input type="text" class="form-control" id="c_country" placeholder="Country" />
-              <button type="submit" class="btn-form">Create Company</button>
-              <div id="company_msg" class="message"></div>
-            </form>
-          </div>
-
-          <!-- Categories Section -->
-          <div class="manage-card">
-            <h3>Categories & Subcategories</h3>
-            <div id="catList" class="items-list">Loading...</div>
-            
-            <h3 style="margin-top: 2rem;">Add Category</h3>
-            <form id="catForm">
-              <input type="text" class="form-control" id="cat_name" placeholder="Category name" required />
-              <button type="submit" class="btn-form">Add Category</button>
-              <div id="cat_msg" class="message"></div>
-            </form>
-
-            <h3 style="margin-top: 2rem;">Add Subcategory</h3>
-            <form id="subForm">
-              <select class="form-control" id="sub_cat_select"></select>
-              <input type="text" class="form-control" id="sub_name" placeholder="Subcategory name" required />
-              <button type="submit" class="btn-form">Add Subcategory</button>
-              <div id="sub_msg" class="message"></div>
-            </form>
-          </div>
-          </div>
-          </div>
-
-          <div id="companiesView" style="display:none; padding: 1rem;"></div>
-          <div id="companyDetailView" style="display:none; padding: 1rem;"></div>
-        </div>
-      </div>
-    </div>
+    </main>
   </div>
 
-  <script src="/admin-frontend/app.js"></script>
+  <script>
+    const token = localStorage.getItem('d4d_token');
+    if (!token) window.location.href = '/admin-frontend/';
+
+    const menuToggle = document.getElementById('menuToggle');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    function toggleSidebar() {
+      sidebar.classList.toggle('open');
+      if (sidebar.classList.contains('open')) {
+        overlay.style.display = 'block';
+        overlay.classList.add('active');
+      } else {
+        overlay.style.display = 'none';
+        overlay.classList.remove('active');
+      }
+    }
+    menuToggle?.addEventListener('click', toggleSidebar);
+    overlay?.addEventListener('click', toggleSidebar);
+
+    document.getElementById('logout')?.addEventListener('click', () => {
+      localStorage.clear();
+      window.location.href = '/admin-frontend/';
+    });
+
+    function escapeHtml(s) { return String(s || '').replace(/[&<>'"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
+
+    async function initDashboard() {
+      loadStats();
+      loadRegistrations();
+      initChart();
+    }
+
+    async function loadStats() {
+      try {
+        const res = await fetch('/admin/dashboard-stats', { headers: { Authorization: 'Bearer ' + token } });
+        const data = await res.json();
+
+        document.getElementById('statTotalCompanies').textContent = data.total_companies || 0;
+        document.getElementById('statTotalOffers').textContent = data.active_offers || 0;
+        document.getElementById('statTotalReels').textContent = data.total_reels || 0;
+        document.getElementById('statActiveSubs').textContent = data.active_subscriptions || 0;
+
+        const catList = document.getElementById('catDistList');
+        if (data.category_distribution && data.category_distribution.length > 0) {
+          catList.innerHTML = data.category_distribution.map(cat => `
+                    <div class="item">
+                        <div class="item-info">
+                            <div class="item-name">${escapeHtml(cat.name)}</div>
+                            <div class="item-details">${cat.count} total items</div>
+                        </div>
+                        <div style="width:100px; height:6px; background:var(--bg-input); border-radius:3px; overflow:hidden;">
+                            <div style="width:${Math.min(100, (cat.count / (data.total_offers || 1)) * 100)}%; height:100%; background:var(--primary);"></div>
+                        </div>
+                    </div>
+                `).join('');
+        } else {
+          catList.innerHTML = '<p class="text-center text-muted" style="padding:2rem;">No category data.</p>';
+        }
+      } catch (e) { }
+    }
+
+    async function loadRegistrations() {
+      const container = document.getElementById('pendingRegs');
+      try {
+        const res = await fetch('/admin/company-registrations?status_filter=pending&limit=5', {
+          headers: { Authorization: 'Bearer ' + token }
+        });
+        const data = await res.json();
+        const regs = data.registrations || [];
+
+        if (regs.length === 0) {
+          container.innerHTML = '<div style="padding:3rem; text-align:center; color:var(--text-muted);"><i class="fas fa-check-circle fa-2x" style="color:var(--success); margin-bottom:10px; display:block;"></i> All caught up! No pending requests.</div>';
+          return;
+        }
+
+        container.innerHTML = regs.map(r => `
+                <div class="item">
+                    <div class="item-info">
+                        <div class="item-name">${escapeHtml(r.company_name)}</div>
+                        <div class="item-details"><i class="fas fa-tag"></i> ${escapeHtml(r.business_category)} &bull; <i class="fas fa-clock"></i> ${new Date(r.submitted_at).toLocaleDateString()}</div>
+                    </div>
+                    <a href="company_registrations.html" class="status-badge status-pending" style="text-decoration:none;">REVIEW</a>
+                </div>
+            `).join('');
+      } catch (e) {
+        container.innerHTML = '<p class="text-center text-danger">Failed to load data.</p>';
+      }
+    }
+
+    async function initChart() {
+      try {
+        const res = await fetch('/admin/analytics/combined-growth', { headers: { Authorization: 'Bearer ' + token } });
+        const data = await res.json();
+
+        const ctx = document.getElementById('growthChart').getContext('2d');
+        new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: data.map(d => d.date.split('-').slice(1).join('/')),
+            datasets: [
+              {
+                label: 'Offers Created',
+                data: data.map(d => d.offers),
+                borderColor: '#d4af37',
+                backgroundColor: 'rgba(212, 175, 55, 0.1)',
+                borderWidth: 3,
+                tension: 0.4,
+                fill: true,
+                pointBackgroundColor: '#d4af37',
+                pointBorderColor: '#fff',
+                pointHoverRadius: 6
+              },
+              {
+                label: 'Company Requests',
+                data: data.map(d => d.requests),
+                borderColor: '#3b82f6',
+                backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                borderWidth: 3,
+                tension: 0.4,
+                fill: true,
+                pointBackgroundColor: '#3b82f6',
+                pointBorderColor: '#fff',
+                pointHoverRadius: 6
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { 
+              legend: { 
+                display: true,
+                position: 'top',
+                labels: {
+                  color: '#334155',
+                  font: {
+                    size: 12,
+                    family: "'Inter', sans-serif"
+                  },
+                  padding: 20,
+                  usePointStyle: true,
+                  pointStyle: 'circle'
+                }
+              } 
+            },
+            scales: {
+              y: { 
+                beginAtZero: true, 
+                grid: { color: 'rgba(0,0,0,0.05)' }, 
+                ticks: { 
+                  stepSize: 1, 
+                  color: '#94a3b8',
+                  font: {
+                    family: "'Inter', sans-serif"
+                  }
+                },
+                title: {
+                  display: true,
+                  text: 'Count',
+                  color: '#64748b',
+                  font: {
+                    size: 12,
+                    family: "'Inter', sans-serif",
+                    weight: '500'
+                  }
+                }
+              },
+              x: { 
+                grid: { display: false }, 
+                ticks: { 
+                  color: '#94a3b8',
+                  font: {
+                    family: "'Inter', sans-serif"
+                  }
+                },
+                title: {
+                  display: true,
+                  text: 'Date',
+                  color: '#64748b',
+                  font: {
+                    size: 12,
+                    family: "'Inter', sans-serif",
+                    weight: '500'
+                  }
+                }
+              }
+            },
+            interaction: {
+              mode: 'index',
+              intersect: false
+            },
+            hover: {
+              mode: 'index',
+              intersect: false
+            }
+          }
+        });
+      } catch (e) { 
+        console.error('Error loading chart data:', e);
+      }
+    }
+
+    initDashboard();
+  </script>
 </body>
+
 </html>

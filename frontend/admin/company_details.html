@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Company Profile - OFFER SHOWING</title>
+  <link rel="stylesheet" href="/admin-frontend/styles.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Premium UI Enhancements */
+    :root {
+      --primary-gradient: linear-gradient(135deg, #000000 0%, #333333 100%);
+      --accent-gradient: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+      --glass-bg: rgba(255, 255, 255, 0.7);
+      --glass-border: rgba(255, 255, 255, 0.3);
+    }
+    
+    /* Multiple Poster Slider Styles */
+    .poster-slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 0.5s ease-in-out;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .poster-slide.active {
+      opacity: 1;
+      z-index: 2;
+    }
+    
+    .poster-slide img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    
+    .poster-indicator {
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .poster-indicator:hover {
+      transform: scale(1.2);
+    }
+    
+    .poster-indicator.active {
+      background: white !important;
+      transform: scale(1.1);
+    }
+    
+    .hotspot-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    
+    .hotspot-list-section {
+      display: none;
+    }
+    
+    .hotspot-list-section.active {
+      display: block;
+    }
+    
+    .profile-header-container {
+      position: relative;
+      margin-bottom: 2.5rem;
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-md);
+    }
+
+    .profile-cover {
+      height: 160px;
+      background: var(--primary-gradient);
+      position: relative;
+    }
+
+    .profile-header-content {
+      padding: 0 2.5rem 2.5rem;
+      display: flex;
+      gap: 2.5rem;
+      margin-top: -60px;
+      position: relative;
+      align-items: flex-end;
+    }
+
+    .profile-logo-wrapper {
+      position: relative;
+      width: 160px;
+      height: 160px;
+      flex-shrink: 0;
+      background: var(--bg-card);
+      padding: 8px;
+      border-radius: 24px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .profile-logo {
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      background: var(--bg-body);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      color: var(--text-muted);
+      overflow: hidden;
+    }
+
+    .profile-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .logo-edit-badge {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      background: var(--primary);
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: 4px solid var(--bg-card);
+      transition: var(--transition);
+      z-index: 2;
+    }
+
+    .profile-info-main {
+      flex: 1;
+      padding-bottom: 0.5rem;
+      padding-top: 3.5rem;
+    }
+
+    .profile-info-main h2 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .info-tags {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .tag-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: var(--bg-body);
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border-color);
+    }
+
+    .stats-tray {
+      display: flex;
+      gap: 2rem;
+      background: var(--bg-body);
+      padding: 1.25rem 2rem;
+      border-radius: 0 0 24px 24px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .mini-stat {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 0.5rem 1rem;
+    }
+
+    .mini-stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      color: var(--primary);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mini-stat-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mini-stat-val {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .mini-stat-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 4px;
+    }
+
+    /* Content Cards */
+    .content-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .item-card {
+      background: var(--bg-card);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+        
+    .item-card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-4px);
+      border-color: var(--primary);
+    }
+        
+    .item-card.expired {
+      filter: grayscale(0.5);
+      opacity: 0.7;
+      border-color: var(--border-color);
+    }
+        
+    .item-card.expired:hover {
+      filter: grayscale(0.2);
+      opacity: 0.9;
+    }
+        
+    .expired-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #ef4444;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      z-index: 5;
+      text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+    }
+
+    .item-thumb-wrapper {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .item-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .item-card:hover .item-thumb {
+      transform: scale(1.05);
+    }
+
+    .item-body {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .item-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--text-main);
+    }
+
+    /* Split Modal Styles */
+    .modal-card.wide-modal {
+      max-width: 1300px;
+      width: 95%;
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: row;
+      height: 85vh;
+      border-radius: 32px;
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-left {
+      flex: 1.2;
+      background: #000;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .modal-right {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
+      overflow-y: auto;
+    }
+
+    .modal-header-info {
+      padding: 2.5rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .modal-details-body {
+      padding: 2.5rem;
+      flex: 1;
+    }
+
+    .split-poster {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .hotspot-point {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      background: #fff;
+      border: 4px solid var(--primary);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+      cursor: pointer;
+      z-index: 5;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: translate(-50%, -50%) scale(1);
+        box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.4);
+      }
+
+      70% {
+        transform: translate(-50%, -50%) scale(1.1);
+        box-shadow: 0 0 0 10px rgba(0, 0, 0, 0);
+      }
+
+      100% {
+        transform: translate(-50%, -50%) scale(1);
+        box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
+      }
+    }
+
+    /* Billing & Subscription Styles */
+    .sub-history-card {
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 2rem;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sub-history-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 8px;
+    }
+
+    .sub-history-table th {
+      text-align: left;
+      padding: 1rem;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+    }
+
+    .sub-history-table td {
+      padding: 1.25rem 1rem;
+      background: var(--bg-body);
+      vertical-align: middle;
+    }
+
+    .sub-history-table tr td:first-child {
+      border-radius: 12px 0 0 12px;
+      border-left: 1px solid var(--border-color);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .sub-history-table tr td:last-child {
+      border-radius: 0 12px 12px 0;
+      border-right: 1px solid var(--border-color);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .sub-history-table tr td {
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .plan-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      background: var(--primary);
+      color: white;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .billing-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+
+    .billing-header {
+      background: var(--primary-gradient);
+      padding: 2.5rem;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .billing-body {
+      padding: 2.5rem;
+    }
+
+    .usage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .usage-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .usage-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .usage-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .usage-bar {
+      height: 6px;
+      background: var(--bg-body);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .usage-progress {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 3px;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .modal-card.wide-modal {
+        flex-direction: column;
+        height: auto;
+        max-height: 95vh;
+      }
+
+      .modal-left {
+        height: 400px;
+        flex: none;
+      }
+
+      .profile-header-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 0 1.5rem 1.5rem;
+      }
+
+      .info-tags {
+        justify-content: center;
+      }
+
+      .profile-logo-wrapper {
+        margin-top: -80px;
+      }
+    }
+  </style>
+</head>
+
+<body class="dashboard-page">
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="dashboard-container">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-text">OFFER SHOWING</div>
+      </div>
+      <nav class="sidebar-menu">
+        <div class="menu-header">Main</div>
+        <a href="dashboard.html" class="menu-item"><span class="menu-icon"><i class="fas fa-chart-pie"></i></span>
+          Overview</a>
+        <div class="menu-header">Companies</div>
+        <a href="company_list.html" class="menu-item active"><span class="menu-icon"><i class="fas fa-list"></i></span>
+          All Companies</a>
+        <a href="company_add.html" class="menu-item"><span class="menu-icon"><i class="fas fa-plus-circle"></i></span>
+          Register Company</a>
+        <a href="company_registrations.html" class="menu-item"><span class="menu-icon"><i
+              class="fas fa-file-signature"></i></span> Requests</a>
+        <div class="menu-header">Subscriptions</div>
+        <a href="subscription_plans.html" class="menu-item"><span class="menu-icon"><i class="fas fa-gem"></i></span>
+          Plan Management</a>
+        <a href="subscription_assign.html" class="menu-item"><span class="menu-icon"><i
+              class="fas fa-user-check"></i></span> Assign Plans</a>
+        <div class="menu-header">Content</div>
+        <a href="categories.html" class="menu-item"><span class="menu-icon"><i class="fas fa-tags"></i></span>
+          Categories</a>
+
+        <a href="profile.html" class="menu-item" id="menu-profile"><span class="menu-icon"><i
+              class="fas fa-user"></i></span>
+          Profile</a>
+      </nav>
+      <div class="user-profile-section">
+        <button id="logout" class="logout-btn"><span><i class="fas fa-sign-out-alt"></i> Log Out</span></button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="header-bar">
+        <div style="display: flex; align-items: center;">
+          <button class="mobile-menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+          <div style="display:flex; flex-direction:column;">
+            <a href="company_list.html"
+              style="color:var(--text-muted); font-size:0.8rem; text-decoration:none; margin-bottom:4px; font-weight:600;"><i
+                class="fas fa-chevron-left"></i> BACK TO LIST</a>
+            <h1 class="page-title">Company Profile</h1>
+          </div>
+        </div>
+        <div class="user-info">
+          <div style="text-align: right; margin-right: 10px;" class="d-md-block">
+            <div style="font-size: 0.9rem; font-weight: 500;">admin@d4d.com</div>
+            <div style="font-size: 0.75rem; color: var(--success);">Online</div>
+          </div>
+          <a href="profile.html" style="text-decoration: none; color: inherit;">
+            <div class="user-avatar">AD</div>
+          </a>
+        </div>
+      </header>
+
+      <div class="page-content fade-in">
+        <!-- Profile Header Section -->
+        <div class="profile-header-container">
+          <div class="profile-cover"></div>
+          <div class="profile-header-content">
+            <div class="profile-logo-wrapper">
+              <div class="profile-logo" id="logoFrame">
+                <i class="fas fa-building" id="logoIcon"></i>
+                <img id="logoImg" style="display:none;">
+              </div>
+              <div class="logo-edit-badge" id="logoTrigger"><i class="fas fa-camera"></i></div>
+              <input type="file" id="logoInput" accept="image/*" style="display:none;">
+            </div>
+
+            <div class="profile-info-main">
+              <div
+                style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem;">
+                <div>
+                  <h2 id="compName">Loading...</h2>
+                  <div class="info-tags">
+                    <span id="compStatusBadge" class="status-badge">PENDING</span>
+                    <div class="tag-item"><i class="fas fa-calendar-alt"></i> <span id="compJoined">Joined ...</span>
+                    </div>
+                    <div class="tag-item"><i class="fas fa-map-marker-alt"></i> <span id="compLoc">-</span></div>
+                    <div class="tag-item"><i class="fas fa-envelope"></i> <span id="compEmail">-</span></div>
+                  </div>
+                </div>
+                <div style="display:flex; gap:12px;">
+                  <button class="btn-primary"
+                    style="width:48px; padding:0; background:var(--bg-input); color:var(--text-main); border:1px solid var(--border-color);"
+                    onclick="window.location.reload()">
+                    <i class="fas fa-sync-alt"></i>
+                  </button>
+                  <button id="toggleStatusBtn" class="btn-primary"
+                    style="width:auto; padding:0.6rem 1.5rem; background:var(--primary);">
+                    Action...
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="stats-tray">
+            <div class="mini-stat">
+              <div class="mini-stat-icon"><i class="fas fa-bullhorn"></i></div>
+              <div class="mini-stat-info">
+                <span class="mini-stat-val" id="statOffers">0</span>
+                <span class="mini-stat-label">Active Offers</span>
+              </div>
+            </div>
+            <div class="mini-stat" style="border-left: 1px solid var(--border-color); padding-left: 1.5rem;">
+              <div class="mini-stat-icon"><i class="fas fa-store"></i></div>
+              <div class="mini-stat-info">
+                <span class="mini-stat-val" id="statBranches">0</span>
+                <span class="mini-stat-label">Retail Branches</span>
+              </div>
+            </div>
+            <div class="mini-stat" style="border-left: 1px solid var(--border-color); padding-left: 1.5rem;">
+              <div class="mini-stat-icon"><i class="fas fa-play-circle"></i></div>
+              <div class="mini-stat-info">
+                <span class="mini-stat-val" id="statReels">0</span>
+                <span class="mini-stat-label">Visual Reels</span>
+              </div>
+            </div>
+            <div class="mini-stat"
+              style="margin-left: auto; text-align: right; background: rgba(0,0,0,0.03); border-radius: 16px; padding: 0.75rem 1.5rem;">
+              <div class="mini-stat-info" style="align-items: flex-end;">
+                <span class="mini-stat-label" style="margin: 0 0 4px 0;">Subscription Tier</span>
+                <span class="mini-stat-val" id="compPlan"
+                  style="font-size: 1.5rem; color: var(--accent-gradient); background: var(--primary-gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">-</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Content Tabs -->
+        <div class="tabs" style="margin-bottom: 2rem;">
+          <button class="tab active" data-tab="offers"><i class="fas fa-bullhorn" style="margin-right:8px;"></i>
+            Offers</button>
+          <button class="tab" data-tab="branches"><i class="fas fa-store" style="margin-right:8px;"></i>
+            Branches</button>
+          <button class="tab" data-tab="reels"><i class="fas fa-play-circle" style="margin-right:8px;"></i>
+            Reels</button>
+          <button class="tab" data-tab="subs"><i class="fas fa-credit-card" style="margin-right:8px;"></i>
+            Billing</button>
+        </div>
+
+        <!-- Tab Contents -->
+        <div id="offers-tab" class="tab-content active">
+          <div id="offersGrid" class="content-grid">Loading...</div>
+        </div>
+
+        <div id="branches-tab" class="tab-content">
+          <div id="branchesGrid" class="content-grid">Loading...</div>
+        </div>
+
+        <div id="reels-tab" class="tab-content">
+          <div id="reelsGrid" class="content-grid">Loading...</div>
+        </div>
+
+        <div id="subs-tab" class="tab-content">
+          <div id="subView" style="margin-bottom: 2rem;">Loading...</div>
+          <div class="sub-history-card">
+            <h3 style="margin-bottom: 1.5rem;"><i class="fas fa-history"></i> Subscription History</h3>
+            <div style="overflow-x: auto;">
+              <table class="sub-history-table">
+                <thead>
+                  <tr>
+                    <th>Plan</th>
+                    <th>Assigned</th>
+                    <th>Period</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="subHistoryBody">
+                  <tr>
+                    <td colspan="4" style="text-align:center; color:var(--text-muted);">Loading history...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+
+
+  <!-- Renew Plan Modal -->
+  <div class="modal-overlay" id="renewModal">
+    <div class="modal-card" style="max-width: 500px;">
+      <button class="modal-close" onclick="closeRenewModal()">&times;</button>
+      <div style="padding: 2.5rem;">
+        <h2 style="margin-bottom: 1.5rem;"><i class="fas fa-sync-alt" style="color:var(--primary);"></i> Renew
+          Subscription</h2>
+        <form id="renewForm">
+          <div class="form-group">
+            <label>Select New Plan</label>
+            <select id="renewPlanSelect" class="form-control" required></select>
+          </div>
+          <div class="form-group">
+            <label>Override Validity (Optional Days)</label>
+            <input type="number" id="renewValidity" class="form-control" placeholder="Leave empty for plan default">
+          </div>
+          <div style="margin-top: 2rem;">
+            <button type="submit" class="btn-primary" id="renewSubmitBtn">Assign New Plan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/admin-frontend/app.js"></script>
+  <script>
+    const token = localStorage.getItem('d4d_token');
+    const urlParams = new URLSearchParams(window.location.search);
+    const companyId = urlParams.get('id');
+
+    if (!token) window.location.href = '/admin-frontend/';
+    if (!companyId) window.location.href = 'company_list.html';
+
+    const menuToggle = document.getElementById('menuToggle');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+
+    function toggleSidebar() {
+      sidebar.classList.toggle('open');
+      overlay.classList.toggle('active');
+    }
+    menuToggle?.addEventListener('click', toggleSidebar);
+    overlay?.addEventListener('click', toggleSidebar);
+
+    function escapeHtml(s) { return String(s || '').replace(/[&<>'"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
+
+    function formatDate(d) { return d ? new Date(d).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : 'N/A'; }
+
+    function constructImageUrl(p) {
+      if (!p) return '/static/placeholder.jpg';
+      if (p.startsWith('http')) return p;
+      if (p.startsWith('/')) return p;
+      return '/' + p;
+    }
+
+    async function loadProfile() {
+      try {
+        const res = await fetch(`/admin/companies/${companyId}`, { headers: { Authorization: 'Bearer ' + token } });
+        const c = await res.json();
+
+        document.getElementById('compName').textContent = c.name;
+        document.getElementById('compEmail').textContent = c.email;
+        document.getElementById('compLoc').textContent = `${c.city || ''}, ${c.country || ''}`.replace(/^, /, '');
+        document.getElementById('compJoined').textContent = formatDate(c.created_at);
+
+        const badge = document.getElementById('compStatusBadge');
+        badge.textContent = c.is_active ? 'ACTIVE ACCOUNT' : 'SUSPENDED';
+        badge.className = `status-badge ${c.is_active ? 'status-active' : 'status-pending'}`;
+
+        const btn = document.getElementById('toggleStatusBtn');
+        btn.textContent = c.is_active ? 'Suspend Account' : 'Activate Account';
+        btn.style.background = c.is_active ? 'var(--error)' : 'var(--success)';
+        btn.onclick = () => toggleAccountStatus(!c.is_active);
+
+        if (c.logo_url) {
+          document.getElementById('logoImg').src = constructImageUrl(c.logo_url);
+          document.getElementById('logoImg').style.display = 'block';
+          document.getElementById('logoIcon').style.display = 'none';
+        }
+
+        document.getElementById('compJoined').textContent = `Member since ${formatDate(c.created_at)}`;
+
+        loadStats();
+      } catch (e) { console.error(e); }
+    }
+
+    async function loadStats() {
+      try {
+        const [off, br, rl, sb] = await Promise.all([
+          fetch(`/admin/companies/${companyId}/offers`, { headers: { Authorization: 'Bearer ' + token } }).then(r => r.json()),
+          fetch(`/admin/companies/${companyId}/branches`, { headers: { Authorization: 'Bearer ' + token } }).then(r => r.json()),
+          fetch(`/admin/companies/${companyId}/reels`, { headers: { Authorization: 'Bearer ' + token } }).then(r => r.json()),
+          fetch(`/admin/companies/${companyId}/subscription-detail`, { headers: { Authorization: 'Bearer ' + token } }).then(r => r.json())
+        ]);
+
+        document.getElementById('statOffers').textContent = off.length;
+        document.getElementById('statBranches').textContent = br.length;
+        document.getElementById('statReels').textContent = rl.length;
+        document.getElementById('compPlan').textContent = sb.plan_name || 'Free Tier';
+
+        renderOffers(off);
+        renderBranches(br);
+        renderReels(rl);
+        renderSub(sb);
+      } catch (e) { }
+    }
+
+    function renderOffers(items) {
+      const grid = document.getElementById('offersGrid');
+      if (items.length === 0) { grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 4rem; background: var(--bg-card); border-radius: 20px;"><i class="fas fa-bullhorn fa-3x" style="color: var(--border-color); margin-bottom: 1rem;"></i><p class="text-muted">No active offers found for this company.</p></div>'; return; }
+
+      grid.innerHTML = items.map(o => {
+        const isExpired = new Date(o.expiry_date) < new Date();
+        // Use main_poster_url if available, otherwise use first main_poster
+        const posterUrl = o.main_poster_url || (o.main_posters && o.main_posters.length > 0 ? o.main_posters[0].poster_url : '/static/placeholder.jpg');
+        return `
+            <div class="item-card ${isExpired ? 'expired' : ''}" onclick="viewOffer(${o.id})">
+                <div class="item-thumb-wrapper">
+                    ${isExpired ? '<div class="expired-badge">Expired</div>' : ''}
+                    <button class="btn-primary" 
+                            style="position:absolute; top:12px; right:12px; width:36px; height:36px; border-radius:50%; background:rgba(255, 255, 255, 0.9); color:var(--error); z-index:10; border:none; box-shadow:var(--shadow-sm);"
+                            onclick="event.stopPropagation(); deleteOffer(${o.id})">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                    <img src="${constructImageUrl(posterUrl)}" class="item-thumb" onerror="this.src='/static/placeholder.jpg'">
+                    <div style="position:absolute; bottom:12px; left:12px; background:rgba(0,0,0,0.7); backdrop-filter:blur(4px); color:white; padding:4px 12px; border-radius:20px; font-size:0.75rem; font-weight:600;">
+                        <i class="fas fa-tag"></i> ${o.price || 'P.O.A'}
+                    </div>
+                </div>
+                <div class="item-body">
+                    <div class="item-title">${escapeHtml(o.title)}</div>
+                    <div style="margin-top:auto; padding-top:1rem; border-top:1px solid var(--border-color); display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:0.8rem; color:${isExpired ? '#ef4444' : 'var(--text-muted)'}; font-weight:${isExpired ? '700' : '400'};">
+                            <i class="far fa-clock"></i> ${isExpired ? 'Expired on' : 'Exp'}: ${formatDate(o.expiry_date)}
+                        </span>
+                        <span style="font-size:0.8rem; color:var(--text-muted);">
+                            <i class="fas fa-images"></i> ${o.main_posters ? o.main_posters.length : 0} images
+                        </span>
+                        <i class="fas fa-arrow-right" style="color:var(--primary); font-size:0.9rem;"></i>
+                    </div>
+                </div>
+            </div>
+        `;
+      }).join('');
+    }
+
+    function renderBranches(items) {
+      const grid = document.getElementById('branchesGrid');
+      if (items.length === 0) { grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 4rem; background: var(--bg-card); border-radius: 20px;"><p class="text-muted">No branches registered.</p></div>'; return; }
+
+      grid.innerHTML = items.map(b => `
+            <div class="item-card" style="cursor:default;">
+                <div class="item-body">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1rem;">
+                        <div class="item-title" style="margin:0;">${escapeHtml(b.name)}</div>
+                        <span class="status-badge ${b.is_active ? 'status-active' : 'status-pending'}">${b.is_active ? 'Active' : 'Offline'}</span>
+                    </div>
+                    <div style="font-size:0.9rem; color:var(--text-muted); margin-bottom:1.5rem;">
+                        <div style="margin-bottom:6px;"><i class="fas fa-map-pin" style="width:20px; color:var(--primary);"></i> ${b.city || 'Unknown City'}, ${b.country || ''}</div>
+                        <div><i class="fas fa-envelope" style="width:20px; color:var(--primary);"></i> ${b.contact_email || 'No contact email'}</div>
+                    </div>
+                    <div style="display:flex; gap:10px; margin-top:auto;">
+                         <button class="btn-primary" style="padding:0.6rem; font-size:0.85rem; background:var(--bg-body); color:var(--text-main); border:1px solid var(--border-color);" onclick="showBranchContent(${b.id}, 'offers')">
+                            <i class="fas fa-bullhorn"></i> View Offers
+                        </button>
+                        <button class="btn-primary" style="padding:0.6rem; font-size:0.85rem; background:var(--bg-body); color:var(--text-main); border:1px solid var(--border-color);" onclick="showBranchContent(${b.id}, 'reels')">
+                            <i class="fas fa-play"></i> Watch Reels
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function renderReels(items) {
+      const grid = document.getElementById('reelsGrid');
+      if (items.length === 0) { grid.innerHTML = '<p class="text-muted">No reels uploaded.</p>'; return; }
+
+      grid.innerHTML = items.map(r => `
+            <div class="item-card">
+                <img src="${constructImageUrl(r.thumbnail_url)}" class="item-thumb" style="height:240px;" onerror="this.src='/static/placeholder.jpg'">
+                <div class="item-body">
+                    <div class="item-title">${escapeHtml(r.title)}</div>
+                    <button class="btn-primary" onclick="window.open('${r.video_url}','_blank')" style="padding:0.4rem 1rem; width:auto; font-size:0.8rem;">
+                        <i class="fas fa-play"></i> Watch Reel
+                    </button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function renderSub(s) {
+      const view = document.getElementById('subView');
+      const offerPercent = Math.min((s.used_offers / s.max_offers) * 100, 100) || 0;
+      const branchPercent = Math.min((s.used_branches / s.max_branches) * 100, 100) || 0;
+      const reelPercent = Math.min((s.used_reels / s.max_reels) * 100, 100) || 0;
+
+      view.innerHTML = `
+            <div class="billing-card">
+                <div class="billing-header">
+                    <div>
+                        <div style="font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.8; margin-bottom: 0.5rem;">Active Subscription</div>
+                        <div style="font-size: 2.5rem; font-weight: 800; line-height: 1;">${s.plan_name || 'Free Tier'}</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <span class="status-badge" style="background: white; color: black; padding: 8px 16px; border-radius: 12px; font-weight: 800;">${s.active ? 'ACTIVE' : 'EXPIRED'}</span>
+                        <div style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.9; font-weight: 500;"><i class="fas fa-clock"></i> Expires: ${formatDate(s.expires_at)}</div>
+                    </div>
+                </div>
+                <div class="billing-body">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                         <p style="color: var(--text-muted); margin: 0; font-weight: 500;">Manage your company's usage limits and plan features.</p>
+                         <button class="btn-primary" onclick="openRenewModal()" style="width: auto; padding: 0.8rem 2rem;">
+                            <i class="fas fa-plus-circle"></i> Upgrade Plan
+                        </button>
+                    </div>
+
+                    <div class="usage-grid">
+                        <div class="usage-item">
+                            <div class="usage-label">Offers Used</div>
+                            <div class="usage-value">${s.used_offers || 0} / <span style="color:var(--text-muted); font-size: 1rem;">${s.max_offers || '∞'}</span></div>
+                            <div class="usage-bar"><div class="usage-progress" style="width: ${offerPercent}%"></div></div>
+                        </div>
+                        <div class="usage-item">
+                            <div class="usage-label">Branches Used</div>
+                            <div class="usage-value">${s.used_branches || 0} / <span style="color:var(--text-muted); font-size: 1rem;">${s.max_branches || '∞'}</span></div>
+                            <div class="usage-bar"><div class="usage-progress" style="width: ${branchPercent}%"></div></div>
+                        </div>
+                        <div class="usage-item">
+                            <div class="usage-label">Reels Used</div>
+                            <div class="usage-value">${s.used_reels || 0} / <span style="color:var(--text-muted); font-size: 1rem;">${s.max_reels || '∞'}</span></div>
+                            <div class="usage-bar"><div class="usage-progress" style="width: ${reelPercent}%"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+
+      loadSubHistory();
+    }
+
+    async function loadSubHistory() {
+      const body = document.getElementById('subHistoryBody');
+      try {
+        const res = await fetch(`/admin/companies/${companyId}/subscription-history`, { headers: { Authorization: 'Bearer ' + token } });
+        const data = await res.json();
+        const history = data.history || [];
+
+        if (history.length === 0) {
+          body.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--text-muted); padding: 3rem; background: var(--bg-body); border-radius: 12px; border: 1px dashed var(--border-color);">No previous subscriptions recorded.</td></tr>';
+          return;
+        }
+
+        body.innerHTML = history.map(h => `
+          <tr>
+            <td>
+              <div class="plan-badge">${escapeHtml(h.plan.name)}</div>
+              <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 6px; font-weight: 600;">$${h.plan.price} Payment</div>
+            </td>
+            <td>
+              <div style="font-weight: 700; color: var(--text-main);">${formatDate(h.subscription.assigned_at)}</div>
+              <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">By ${h.assigned_by.email || 'System'}</div>
+            </td>
+            <td>
+              <div style="font-size: 0.9rem; font-weight: 500; color: var(--text-main);">
+                ${formatDate(h.subscription.starts_at)} <span style="color: var(--text-muted); margin: 0 4px;">→</span> ${formatDate(h.subscription.expires_at)}
+              </div>
+            </td>
+            <td>
+              <span class="status-badge ${h.is_active ? 'status-active' : 'status-pending'}" style="font-size: 0.7rem; padding: 4px 10px;">
+                ${h.is_active ? 'Currently Active' : 'Expired'}
+              </span>
+            </td>
+          </tr>
+        `).join('');
+      } catch (err) {
+        body.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--error); padding: 2rem;">Failed to retrieve subscription history.</td></tr>';
+      }
+    }
+
+    async function openRenewModal() {
+      const modal = document.getElementById('renewModal');
+      const select = document.getElementById('renewPlanSelect');
+      modal.style.display = 'flex';
+
+      select.innerHTML = '<option>Loading plans...</option>';
+
+      try {
+        const res = await fetch('/admin/subscription-plans', { headers: { Authorization: 'Bearer ' + token } });
+        const plans = await res.json();
+
+        select.innerHTML = plans.filter(p => p.is_active).map(p => `
+          <option value="${p.id}">${escapeHtml(p.name)} ($${p.price} - ${p.validity_days} days)</option>
+        `).join('');
+      } catch (err) {
+        select.innerHTML = '<option>Error loading plans</option>';
+      }
+    }
+
+    function closeRenewModal() {
+      document.getElementById('renewModal').style.display = 'none';
+      document.getElementById('renewForm').reset();
+    }
+
+    document.getElementById('renewForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('renewSubmitBtn');
+      const planId = document.getElementById('renewPlanSelect').value;
+      const validity = document.getElementById('renewValidity').value;
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+
+      try {
+        const res = await fetch('/admin/assign-subscription', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+          body: JSON.stringify({
+            company_id: parseInt(companyId),
+            plan_id: parseInt(planId),
+            validity_days: validity ? parseInt(validity) : null
+          })
+        });
+
+        if (res.ok) {
+          closeRenewModal();
+          loadStats(); // Reload everything
+        } else {
+          const err = await res.json();
+          alert('Error: ' + (err.detail || 'Failed to assign plan'));
+        }
+      } catch (err) {
+        alert('Connection error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = 'Assign New Plan';
+      }
+    };
+
+    async function viewOffer(id) {
+      // Redirect to the dedicated offer details page
+      window.location.href = `offer_details.html?id=${id}&companyId=${companyId}`;
+    }
+
+
+
+    function showBranchContent(branchId, type) {
+      window.location.href = `branch_content.html?id=${branchId}&type=${type}&companyId=${companyId}`;
+    }
+
+    async function deleteOffer(id) {
+      if (!confirm('Are you sure you want to permanently delete this offer? This cannot be undone.')) return;
+      try {
+        const res = await fetch(`/ admin / offers / ${id} `, {
+          method: 'DELETE',
+          headers: { Authorization: 'Bearer ' + token }
+        });
+        if (res.ok) {
+          closeOfferModal();
+          loadStats();
+        } else {
+          const err = await res.json();
+          alert('Error: ' + err.detail);
+        }
+      } catch (e) { alert('Failed to delete offer.'); }
+    }
+
+    async function toggleAccountStatus(active) {
+      if (!confirm(`Are you sure you want to ${active ? 'activate' : 'suspend'} this account ? `)) return;
+      try {
+        const res = await fetch(`/ admin / companies / ${companyId}/status`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+          body: JSON.stringify({ is_active: active })
+        });
+        if (res.ok) loadProfile();
+      } catch (e) { }
+    }
+
+    document.getElementById('logoTrigger').onclick = () => document.getElementById('logoInput').click();
+    document.getElementById('logoInput').onchange = async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const fd = new FormData();
+      fd.append('file', file);
+      const res = await fetch(`/admin/companies/${companyId}/logo`, {
+        method: 'PUT',
+        headers: { Authorization: 'Bearer ' + token },
+        body: fd
+      });
+      if (res.ok) loadProfile();
+    };
+
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(`${btn.dataset.tab}-tab`).classList.add('active');
+      };
+    });
+
+
+
+    loadProfile();
+  </script>
+</body>
+
+</html>

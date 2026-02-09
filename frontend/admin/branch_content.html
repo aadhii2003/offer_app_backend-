@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Branch Content - OFFER SHOWING</title>
+    <link rel="stylesheet" href="/admin-frontend/styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .item-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .item-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .item-card.expired {
+            filter: grayscale(0.5);
+            opacity: 0.7;
+            border-color: var(--border-color);
+        }
+
+        .item-card.expired:hover {
+            filter: grayscale(0.2);
+            opacity: 0.9;
+        }
+
+        .expired-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #ef4444;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            z-index: 5;
+            text-transform: uppercase;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+
+        .item-thumb-wrapper {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .item-thumb {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .item-body {
+            padding: 1.5rem;
+        }
+
+        .branch-header-banner {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 24px;
+            margin-bottom: 2rem;
+            color: var(--text-main);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+        }
+        
+        .branch-header-content {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 1.5rem;
+            align-items: start;
+        }
+        
+        .branch-info-section {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        
+        .branch-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 0;
+            line-height: 1.2;
+            color: var(--text-main);
+        }
+        
+        .branch-location {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        
+        .subscription-info {
+            background: var(--bg-body);
+            border-radius: 16px;
+            padding: 1.2rem;
+            border: 1px solid var(--border-color);
+        }
+        
+        .plan-badge {
+            background: var(--primary);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.8rem;
+            display: inline-block;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .stat-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 0.3rem;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .content-type-badge {
+            background: var(--primary);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Content Grid Adjustments */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 1.2rem;
+        }
+        
+        .item-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+        
+        .item-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary);
+        }
+        
+        .item-thumb-wrapper {
+            height: 160px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .item-body {
+            padding: 1.2rem;
+        }
+        
+        .item-title {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+            color: var(--text-main);
+        }
+        
+        @media (max-width: 768px) {
+            .branch-header-content {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 0.8rem;
+            }
+            
+            .branch-title {
+                font-size: 1.75rem;
+            }
+            
+            .content-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 1rem;
+            }
+            
+            .item-thumb-wrapper {
+                height: 140px;
+            }
+        }
+
+        /* Modal Styles - Removed: No longer needed since we redirect to offer_details.html page */
+    </style>
+</head>
+
+<body class="dashboard-page">
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="dashboard-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-text">OFFER SHOWING</div>
+            </div>
+            <nav class="sidebar-menu">
+                <div class="menu-header">Main</div>
+                <a href="dashboard.html" class="menu-item" id="menu-dashboard">
+                    <span class="menu-icon"><i class="fas fa-chart-pie"></i></span> Overview
+                </a>
+
+                <div class="menu-header">Companies</div>
+                <a href="company_list.html" class="menu-item" id="menu-companies-list">
+                    <span class="menu-icon"><i class="fas fa-list"></i></span> All Companies
+                </a>
+                <a href="company_add.html" class="menu-item" id="menu-companies-add">
+                    <span class="menu-icon"><i class="fas fa-plus-circle"></i></span> Register Company
+                </a>
+                <a href="company_registrations.html" class="menu-item" id="menu-registrations">
+                    <span class="menu-icon"><i class="fas fa-file-signature"></i></span> Requests
+                </a>
+
+                <div class="menu-header">Subscriptions</div>
+                <a href="subscription_plans.html" class="menu-item" id="menu-subs-plans">
+                    <span class="menu-icon"><i class="fas fa-gem"></i></span> Plan Management
+                </a>
+                <a href="subscription_assign.html" class="menu-item" id="menu-subs-assign">
+                    <span class="menu-icon"><i class="fas fa-user-check"></i></span> Assign Plans
+                </a>
+
+                <div class="menu-header">Content</div>
+                <a href="categories.html" class="menu-item" id="menu-categories">
+                    <span class="menu-icon"><i class="fas fa-tags"></i></span> Categories
+                </a>
+                
+                <a href="profile.html" class="menu-item" id="menu-profile">
+                    <span class="menu-icon"><i class="fas fa-user"></i></span> Profile
+                </a>
+            </nav>
+
+            <div class="user-profile-section">
+                <button id="logout" class="logout-btn">
+                    <span><i class="fas fa-sign-out-alt"></i> Log Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="header-bar">
+                <div style="display: flex; align-items: center;">
+                    <button class="mobile-menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+                    <div style="display:flex; flex-direction:column;">
+                        <a href="#" id="backBtn"
+                            style="color:var(--text-muted); font-size:0.8rem; text-decoration:none; margin-bottom:4px; font-weight:600;"><i
+                                class="fas fa-chevron-left"></i> BACK TO PROFILE</a>
+                        <h1 class="page-title" id="pageTitle">Branch Content</h1>
+                    </div>
+                </div>
+            </header>
+
+            <div class="page-content fade-in">
+                <div class="branch-header-banner">
+                    <div class="branch-header-content">
+                        <div class="branch-info-section">
+                            <h2 id="branchName" class="branch-title">Loading Branch...</h2>
+                            <div id="branchLoc" class="branch-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Loading location...</span>
+                            </div>
+                            
+                            <div class="subscription-info">
+                                <div class="plan-badge" id="planName">Loading plan...</div>
+                                <div id="planExpiry" style="font-size: 0.9rem; opacity: 0.9; margin-bottom: 1rem;"></div>
+                                
+                                <div class="stats-grid">
+                                    <div class="stat-card">
+                                        <span class="stat-number" id="totalOffers">0</span>
+                                        <div class="stat-label">Total Offers</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <span class="stat-number" id="activeOffers" style="color: var(--success);">0</span>
+                                        <div class="stat-label">Active</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <span class="stat-number" id="expiredOffers" style="color: var(--error);">0</span>
+                                        <div class="stat-label">Expired</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="text-align: right; align-self: start;">
+                            <div id="contentType" class="content-type-badge">Offers</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="contentGrid" class="content-grid">
+                    <div style="grid-column: 1/-1; text-align: center; padding: 5rem;">
+                        <i class="fas fa-spinner fa-spin fa-3x" style="color:var(--primary);"></i>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Offer Detail Modal -->
+    <!-- Removed: No longer needed since we redirect to offer_details.html page -->
+
+    <script src="/admin-frontend/app.js"></script>
+    <script>
+        const token = localStorage.getItem('d4d_token');
+        const params = new URLSearchParams(window.location.search);
+        const branchId = params.get('id');
+        const type = params.get('type') || 'offers';
+        const companyId = params.get('companyId');
+
+        if (!token) window.location.href = '/admin-frontend/';
+
+        document.getElementById('backBtn').href = `company_details.html?id=${companyId}`;
+        document.getElementById('contentType').textContent = type;
+
+        function escapeHtml(s) { return String(s || '').replace(/[&<>'"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
+        function formatDate(d) { return d ? new Date(d).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : 'N/A'; }
+        function constructImageUrl(p) { if (!p) return '/static/placeholder.jpg'; if (p.startsWith('http')) return p; return '/' + p; }
+
+        async function loadData() {
+            try {
+                // Load branch info
+                const bRes = await fetch(`/admin/branches/${branchId}`, { headers: { Authorization: 'Bearer ' + token } });
+                const branch = await bRes.json();
+                document.getElementById('branchName').textContent = branch.name;
+                document.getElementById('branchLoc').innerHTML = `<i class="fas fa-map-marker-alt"></i> ${branch.city || ''}, ${branch.country || ''}`;
+
+                // Load subscription info
+                await loadSubscriptionInfo(branch.company_id);
+
+                // Load content
+                const res = await fetch(`/admin/branches/${branchId}/${type}`, { headers: { Authorization: 'Bearer ' + token } });
+                const items = await res.json();
+                
+                // Update offer statistics
+                updateOfferStats(items);
+                
+                renderGrid(items);
+            } catch (e) { 
+                console.error(e); 
+                // Show error state
+                document.getElementById('branchName').textContent = 'Error loading branch';
+                document.getElementById('planName').textContent = 'Unknown';
+                document.getElementById('totalOffers').textContent = '0';
+                document.getElementById('activeOffers').textContent = '0';
+                document.getElementById('expiredOffers').textContent = '0';
+            }
+        }
+        
+        async function loadSubscriptionInfo(companyId) {
+            try {
+                const res = await fetch(`/admin/companies/${companyId}/subscription-detail`, { 
+                    headers: { Authorization: 'Bearer ' + token } 
+                });
+                const subscriptionData = await res.json();
+                
+                const planName = subscriptionData.plan?.name || 'Free Tier';
+                const maxOffers = subscriptionData.plan?.max_offers || 5;
+                const expiresAt = subscriptionData.expires_at;
+                
+                document.getElementById('planName').textContent = planName;
+                
+                if (expiresAt) {
+                    const expiryDate = new Date(expiresAt);
+                    const now = new Date();
+                    const daysLeft = Math.ceil((expiryDate - now) / (1000 * 60 * 60 * 24));
+                    
+                    let expiryText = '';
+                    if (daysLeft > 0) {
+                        expiryText = `Expires in ${daysLeft} day${daysLeft !== 1 ? 's' : ''}`;
+                    } else if (daysLeft === 0) {
+                        expiryText = 'Expires today';
+                    } else {
+                        expiryText = 'Expired';
+                    }
+                    document.getElementById('planExpiry').textContent = expiryText;
+                } else {
+                    document.getElementById('planExpiry').textContent = 'No expiration';
+                }
+                
+            } catch (e) {
+                console.error('Error loading subscription info:', e);
+                document.getElementById('planName').textContent = 'Unknown Plan';
+                document.getElementById('planExpiry').textContent = 'Subscription info unavailable';
+            }
+        }
+        
+        function updateOfferStats(offers) {
+            const total = offers.length;
+            const now = new Date();
+            
+            const active = offers.filter(offer => {
+                if (!offer.expiry_date) return true;
+                return new Date(offer.expiry_date) > now;
+            }).length;
+            
+            const expired = total - active;
+            
+            document.getElementById('totalOffers').textContent = total;
+            document.getElementById('activeOffers').textContent = active;
+            document.getElementById('expiredOffers').textContent = expired;
+        }
+
+        function renderGrid(items) {
+            const grid = document.getElementById('contentGrid');
+            if (items.length === 0) {
+                grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 5rem; background: var(--bg-card); border-radius: 24px; border: 2px dashed var(--border-color);">
+                <i class="fas ${type === 'offers' ? 'fa-bullhorn' : 'fa-film'} fa-3x" style="color:var(--text-muted); margin-bottom:1.5rem;"></i>
+                <h3 style="color:var(--text-main);">No ${type} found</h3>
+                <p class="text-muted">This branch hasn't posted any ${type} yet.</p>
+            </div>`;
+                return;
+            }
+
+            grid.innerHTML = items.map(item => {
+                const isExpired = type === 'offers' && new Date(item.expiry_date) < new Date();
+                return `
+                <div class="item-card ${isExpired ? 'expired' : ''}" onclick="${type === 'offers' ? `viewOffer(${item.id})` : `window.open('${item.video_url}','_blank')`}">
+                    <div class="item-thumb-wrapper">
+                        ${isExpired ? '<div class="expired-badge">Expired</div>' : ''}
+                        <img src="${constructImageUrl(item.main_poster_url || item.thumbnail_url)}" class="item-thumb" onerror="this.src='/static/placeholder.jpg'">
+                        <div style="position:absolute; bottom:12px; right:12px; background:rgba(0,0,0,0.7); backdrop-filter:blur(4px); color:white; padding:4px 12px; border-radius:20px; font-size:0.75rem; font-weight:600;">
+                            ${type === 'offers' ? `<i class="fas fa-tag"></i> ${item.price || 'P.O.A'}` : `<i class="fas fa-play"></i> Reel`}
+                        </div>
+                    </div>
+                    <div class="item-body">
+                        <div class="item-title" style="font-weight:700; margin-bottom:8px;">${escapeHtml(item.title)}</div>
+                        <div style="font-size:0.8rem; color:${isExpired ? '#ef4444' : 'var(--text-muted)'}; font-weight: ${isExpired ? '600' : '400'};">
+                            ${type === 'offers' ? `<i class="far fa-calendar"></i> ${isExpired ? 'Expired on' : 'Exp'}: ${formatDate(item.expiry_date)}` : '<i class="far fa-clock"></i> Posted: ' + formatDate(item.created_at)}
+                        </div>
+                    </div>
+                </div>
+            `;
+            }).join('');
+        }
+
+        async function viewOffer(id) {
+            // Redirect to offer details page instead of showing modal
+            window.location.href = `offer_details.html?id=${id}&companyId=${companyId}`;
+        }
+
+        // No modal functions needed since we redirect to offer_details.html page
+
+        // Sidebar Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        
+        function toggleSidebar() { 
+            sidebar.classList.toggle('open'); 
+            overlay.classList.toggle('active'); 
+        }
+        
+        menuToggle?.addEventListener('click', toggleSidebar);
+        overlay?.addEventListener('click', toggleSidebar);
+        
+        // Logout functionality
+        document.getElementById('logout')?.addEventListener('click', () => {
+            localStorage.clear();
+            window.location.href = '/admin-frontend/';
+        });
+
+        // Set current page as active
+        document.addEventListener('DOMContentLoaded', function() {
+            // Remove active class from all menu items
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // This is a branch content page, so we don't set any menu item as active
+            // since it's a detail view page
+        });
+
+        loadData();
+    </script>
+</body>
+
+</html>

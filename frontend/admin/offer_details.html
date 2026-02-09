@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offer Details - OFFER SHOWING</title>
+  <link rel="stylesheet" href="/admin-frontend/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Clean White & Black Theme - No Scroll Design */
+    :root {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8f9fa;
+      --bg-tertiary: #f1f3f5;
+      --text-primary: #000000;
+      --text-secondary: #495057;
+      --text-muted: #868e96;
+      --border-color: #dee2e6;
+      --border-light: #e9ecef;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.12);
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg-primary);
+      font-family: 'Inter', sans-serif;
+      color: var(--text-primary);
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    /* 3-Column Grid Layout - Scrollable */
+    .offer-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr 300px;
+      grid-template-rows: auto auto;
+      gap: 0.75rem;
+      padding: 0.75rem;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    /* Left Sidebar - Info */
+    .offer-info-sidebar {
+      grid-column: 1;
+      grid-row: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      align-self: start;
+    }
+
+    /* Center - Gallery */
+    .offer-center {
+      grid-column: 2;
+      grid-row: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      align-self: start;
+    }
+
+    /* Right Sidebar - Products */
+    .offer-products-sidebar {
+      grid-column: 3;
+      grid-row: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      align-self: start;
+    }
+
+    /* Other Offers Section - Full Width */
+    .other-offers-section {
+      grid-column: 1 / 4;
+      grid-row: 2;
+      margin-top: 1rem;
+    }
+
+    /* Other Offers Section Styles */
+    .other-offers-header {
+      font-size: 1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .offers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .offer-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .offer-card:hover {
+      border-color: var(--text-primary);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .offer-card.active {
+      border-color: var(--text-primary);
+      border-width: 2px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .offer-card-image {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      background: var(--bg-tertiary);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .offer-card-content {
+      padding: 0.75rem;
+    }
+
+    .offer-card-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.4rem;
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .offer-card-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .offer-card-badge {
+      padding: 0.2rem 0.5rem;
+      background: var(--text-primary);
+      color: var(--bg-primary);
+      border-radius: 2px;
+      font-size: 0.65rem;
+      font-weight: 600;
+    }
+
+    /* Card Styles */
+    .card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 0.875rem;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-header {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .card-header i {
+      font-size: 0.85rem;
+    }
+
+    /* Header Card */
+    .offer-header-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 0.75rem;
+      box-shadow: var(--shadow-sm);
+      border-left: 4px solid var(--text-primary);
+    }
+
+    .offer-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+
+    .offer-description {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 0.6rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .offer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .meta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.25rem 0.6rem;
+      background: var(--text-primary);
+      color: var(--bg-primary);
+      border-radius: 3px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .meta-badge.outline {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--text-primary);
+    }
+
+    /* Gallery */
+    .gallery-container {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+      width: 100%;
+      max-width: 600px;
+      min-height: 450px;
+      aspect-ratio: 4/3;
+      box-shadow: var(--shadow-md);
+      margin: 0 auto;
+    }
+
+    .gallery-main {
+      height: 100%;
+      position: relative;
+      background: var(--bg-tertiary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-image {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      transition: opacity 0.3s ease;
+    }
+
+    /* Navigation */
+    .gallery-nav {
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 0.75rem;
+      transform: translateY(-50%);
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .nav-button {
+      width: 36px;
+      height: 36px;
+      border-radius: 2px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      box-shadow: var(--shadow-md);
+      transition: all 0.2s ease;
+      pointer-events: auto;
+    }
+
+    .nav-button:hover {
+      background: var(--text-primary);
+      color: var(--bg-primary);
+      transform: scale(1.05);
+    }
+
+    .nav-button:active {
+      transform: scale(0.95);
+    }
+
+    /* Indicators */
+    .indicators-container {
+      position: absolute;
+      bottom: 0.75rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 0.4rem;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 0.4rem 0.6rem;
+      border-radius: 3px;
+      border: 1px solid var(--border-color);
+    }
+
+    .indicator-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--border-color);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .indicator-dot.active {
+      background: var(--text-primary);
+      width: 24px;
+    }
+
+    .indicator-dot:hover {
+      background: var(--text-secondary);
+    }
+
+    /* Info Items */
+    .info-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      padding: 0.6rem;
+      background: var(--bg-secondary);
+      border-radius: var(--radius-sm);
+      border-left: 2px solid var(--text-primary);
+    }
+
+    .info-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+    }
+
+    .info-value {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* Products */
+    .product-item {
+      display: flex;
+      gap: 0.6rem;
+      padding: 0.6rem;
+      background: var(--bg-secondary);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .product-item:hover {
+      background: var(--bg-primary);
+      border-color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+      transform: translateX(3px);
+    }
+
+    .product-image {
+      width: 50px;
+      height: 50px;
+      border-radius: var(--radius-sm);
+      object-fit: cover;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      flex-shrink: 0;
+    }
+
+    .product-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    .product-name {
+      font-weight: 700;
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      margin-bottom: 0.2rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .product-price {
+      font-weight: 700;
+      color: var(--text-primary);
+      font-size: 0.85rem;
+    }
+
+    .product-position {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    /* Tags */
+    .tags-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tag {
+      padding: 0.3rem 0.6rem;
+      background: var(--text-primary);
+      color: var(--bg-primary);
+      border-radius: 2px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      transition: all 0.2s ease;
+    }
+
+    .tag:hover {
+      background: var(--text-secondary);
+    }
+
+    /* Link */
+    .offer-link {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.6rem;
+      background: var(--bg-primary);
+      border: 1px solid var(--text-primary);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.75rem;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .offer-link:hover {
+      background: var(--text-primary);
+      color: var(--bg-primary);
+    }
+
+    /* Hotspots */
+    .hotspot-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .hotspot-point {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      background: var(--text-primary);
+      border: 2px solid var(--bg-primary);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.2);
+      animation: pulse 2s infinite;
+      cursor: pointer;
+      pointer-events: auto;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+      }
+
+      50% {
+        transform: translate(-50%, -50%) scale(1.15);
+        opacity: 0.85;
+      }
+    }
+
+    /* Loading Skeleton */
+    .loading-skeleton {
+      background: linear-gradient(90deg, var(--bg-secondary) 25%, var(--bg-tertiary) 50%, var(--bg-secondary) 75%);
+      background-size: 200% 100%;
+      animation: loading 1.5s infinite;
+      border-radius: var(--radius-md);
+    }
+
+    @keyframes loading {
+      0% {
+        background-position: 200% 0;
+      }
+
+      100% {
+        background-position: -200% 0;
+      }
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 1400px) {
+      .offer-layout {
+        grid-template-columns: 260px 1fr 280px;
+        max-width: 1400px;
+      }
+
+      .gallery-container {
+        max-width: 500px;
+        min-height: 400px;
+      }
+    }
+
+    @media (max-width: 1200px) {
+      .offer-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto 1fr;
+        height: auto;
+        overflow: auto;
+      }
+
+      .offer-info-sidebar,
+      .offer-products-sidebar {
+        grid-column: 1;
+        grid-row: auto;
+        max-height: 400px;
+      }
+
+      .offer-center {
+        grid-column: 1;
+        grid-row: auto;
+        min-height: 500px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .offer-layout {
+        padding: 0.5rem;
+        gap: 0.5rem;
+      }
+
+      .card {
+        padding: 0.75rem;
+      }
+    }
+  </style>
+</head>
+
+<body class="dashboard-page">
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="dashboard-container">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-text">OFFER SHOWING</div>
+      </div>
+      <nav class="sidebar-menu">
+        <div class="menu-header">Main</div>
+        <a href="dashboard.html" class="menu-item" id="menu-dashboard">
+          <span class="menu-icon"><i class="fas fa-chart-pie"></i></span> Overview
+        </a>
+
+        <div class="menu-header">Companies</div>
+        <a href="company_list.html" class="menu-item" id="menu-companies-list">
+          <span class="menu-icon"><i class="fas fa-list"></i></span> All Companies
+        </a>
+        <a href="company_add.html" class="menu-item" id="menu-companies-add">
+          <span class="menu-icon"><i class="fas fa-plus-circle"></i></span> Register Company
+        </a>
+        <a href="company_registrations.html" class="menu-item" id="menu-registrations">
+          <span class="menu-icon"><i class="fas fa-file-signature"></i></span> Requests
+        </a>
+
+        <div class="menu-header">Subscriptions</div>
+        <a href="subscription_plans.html" class="menu-item" id="menu-subs-plans">
+          <span class="menu-icon"><i class="fas fa-gem"></i></span> Plan Management
+        </a>
+        <a href="subscription_assign.html" class="menu-item" id="menu-subs-assign">
+          <span class="menu-icon"><i class="fas fa-user-check"></i></span> Assign Plans
+        </a>
+
+        <div class="menu-header">Content</div>
+        <a href="categories.html" class="menu-item" id="menu-categories">
+          <span class="menu-icon"><i class="fas fa-tags"></i></span> Categories
+        </a>
+        <a href="profile.html" class="menu-item" id="menu-profile">
+          <span class="menu-icon"><i class="fas fa-user"></i></span> Profile
+        </a>
+      </nav>
+      <div class="user-profile-section">
+        <button id="logout" class="logout-btn">
+          <span><i class="fas fa-sign-out-alt"></i> Log Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="header-bar">
+        <div style="display: flex; align-items: center;">
+          <button class="mobile-menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+          <div style="display:flex; flex-direction:column;">
+            <a href="#" id="backBtn"
+              style="color:var(--text-secondary); font-size:0.8rem; text-decoration:none; margin-bottom:4px; font-weight:600;">
+              <i class="fas fa-chevron-left"></i> BACK TO COMPANY
+            </a>
+            <h1 class="page-title">Offer Details</h1>
+          </div>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <div class="offer-layout">
+          <!-- Left Sidebar - Offer Information -->
+          <div class="offer-info-sidebar">
+            <!-- Header Card -->
+            <div class="offer-header-card">
+              <h1 class="offer-title" id="offerTitle">Loading offer...</h1>
+              <p class="offer-description" id="offerDescription">Loading description...</p>
+              <div class="offer-meta">
+                <div class="meta-badge">
+                  <i class="fas fa-tag"></i>
+                  <span id="offerPrice">Loading...</span>
+                </div>
+                <div class="meta-badge outline">
+                  <i class="far fa-calendar"></i>
+                  <span id="expiryDate">Loading...</span>
+                </div>
+                <div class="meta-badge outline">
+                  <i class="far fa-images"></i>
+                  <span id="imageCount">0</span> Images
+                </div>
+              </div>
+            </div>
+
+            <!-- Dates Card -->
+            <div class="card">
+              <div class="card-header">
+                <i class="fas fa-calendar-alt"></i>
+                Dates
+              </div>
+              <div class="info-row">
+                <div class="info-label">Start Date</div>
+                <div class="info-value" id="startDate">-</div>
+              </div>
+              <div class="info-row" style="margin-top: 0.5rem;">
+                <div class="info-label">Expiry Date</div>
+                <div class="info-value" id="expiryDateSide">-</div>
+              </div>
+            </div>
+
+            <!-- Tags Card -->
+            <div class="card" id="tagsSection">
+              <div class="card-header">
+                <i class="fas fa-tags"></i>
+                Tags
+              </div>
+              <div class="tags-container" id="tagsList">
+                <div class="empty-state" style="padding: 1rem;">No tags available</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Center - Image Gallery -->
+          <div class="offer-center">
+            <div class="gallery-container">
+              <div class="gallery-main" id="posterContainer">
+                <div class="loading-skeleton" style="width: 200px; height: 200px;"></div>
+              </div>
+
+              <!-- Navigation Controls -->
+              <div class="gallery-nav">
+                <button class="nav-button" id="prevBtn">
+                  <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="nav-button" id="nextBtn">
+                  <i class="fas fa-chevron-right"></i>
+                </button>
+              </div>
+
+              <!-- Indicators -->
+              <div class="indicators-container" id="indicatorsContainer"></div>
+            </div>
+          </div>
+
+          <!-- Right Sidebar - Tagged Products -->
+          <div class="offer-products-sidebar">
+            <div class="card">
+              <div class="card-header">
+                <i class="fas fa-box-open"></i>
+                Tagged Products
+              </div>
+              <div id="hotspotList" style="display: flex; flex-direction: column; gap: 0.6rem;">
+                <div class="loading-skeleton" style="height: 60px;"></div>
+              </div>
+            </div>
+
+            <!-- Link Card -->
+            <div class="card" id="offerLinkSection">
+              <div class="card-header">
+                <i class="fas fa-link"></i>
+                Offer Link
+              </div>
+              <div id="offerLinkContainer">
+                <div class="empty-state" style="padding: 1rem;">No link available</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Other Offers Section -->
+          <div class="other-offers-section">
+            <div class="card">
+              <div class="other-offers-header">
+                <i class="fas fa-layer-group"></i>
+                Other Offers from this Company
+              </div>
+              <div class="offers-grid" id="otherOffersList">
+                <div class="loading-skeleton" style="height: 200px;"></div>
+                <div class="loading-skeleton" style="height: 200px;"></div>
+                <div class="loading-skeleton" style="height: 200px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/admin-frontend/app.js"></script>
+  <script>
+    const token = localStorage.getItem('d4d_token');
+    const params = new URLSearchParams(window.location.search);
+    let offerId = params.get('id');
+    const companyId = params.get('companyId');
+
+    if (!token) window.location.href = '/admin-frontend/';
+    if (companyId) {
+      document.getElementById('backBtn').href = `company_details.html?id=${companyId}`;
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>'"]/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function formatDate(d) {
+      return d ? new Date(d).toLocaleDateString(undefined, {
+        year: 'numeric', month: 'short', day: 'numeric'
+      }) : 'N/A';
+    }
+
+    function constructImageUrl(p) {
+      if (!p) return '/static/placeholder.jpg';
+      if (p.startsWith('http')) return p;
+      if (p.startsWith('/')) return p;
+      return '/' + p;
+    }
+
+    let currentPosterIndex = 0;
+    let posters = [];
+    let hotspotsByPoster = {};
+
+    async function loadOfferDetails() {
+      try {
+        const res = await fetch(`/admin/offers/${offerId}`, {
+          headers: { Authorization: 'Bearer ' + token }
+        });
+        const offer = await res.json();
+
+        // Initialize global variables
+        currentPosterIndex = 0;
+        posters = [];
+        hotspotsByPoster = {};
+
+        // Update header info
+        document.getElementById('offerTitle').textContent = escapeHtml(offer.title);
+        document.getElementById('offerDescription').textContent = escapeHtml(offer.description || 'No description provided');
+        document.getElementById('offerPrice').textContent = offer.price || 'P.O.A';
+        document.getElementById('expiryDate').textContent = formatDate(offer.expiry_date);
+        document.getElementById('expiryDateSide').textContent = formatDate(offer.expiry_date);
+        document.getElementById('startDate').textContent = formatDate(offer.start_date);
+
+        // Process posters
+        if (offer.main_posters && offer.main_posters.length > 0) {
+          posters = offer.main_posters;
+          document.getElementById('imageCount').textContent = posters.length;
+        } else if (offer.main_poster_url) {
+          posters = [{ id: 'default', poster_url: offer.main_poster_url }];
+          document.getElementById('imageCount').textContent = 1;
+        } else {
+          document.getElementById('imageCount').textContent = 0;
+        }
+
+        // Process hotspots by poster
+        hotspotsByPoster = {};
+        (offer.zones || []).forEach(zone => {
+          const posterId = zone.main_poster_id || 'default';
+          if (!hotspotsByPoster[posterId]) {
+            hotspotsByPoster[posterId] = [];
+          }
+          hotspotsByPoster[posterId].push(zone);
+        });
+
+        // Render gallery and products
+        renderGallery();
+        renderProducts();
+
+        // Handle tags - always show section
+        const tagsList = document.getElementById('tagsList');
+        if (offer.tags && offer.tags.trim()) {
+          tagsList.innerHTML = offer.tags.split(',').map(tag =>
+            `<span class="tag">${escapeHtml(tag.trim())}</span>`
+          ).join('');
+        } else {
+          tagsList.innerHTML = '<div class="empty-state" style="padding: 1rem;">No tags available</div>';
+        }
+
+        // Handle offer link - always show section
+        const linkContainer = document.getElementById('offerLinkContainer');
+        if (offer.offer_link && offer.offer_link.trim()) {
+          linkContainer.innerHTML = `
+            <a href="${escapeHtml(offer.offer_link)}" class="offer-link" target="_blank">
+              <i class="fas fa-external-link-alt"></i>
+              <span>${escapeHtml(offer.offer_link)}</span>
+            </a>
+          `;
+        } else {
+          linkContainer.innerHTML = '<div class="empty-state" style="padding: 1rem;">No link available</div>';
+        }
+
+        // Load other offers from the same company
+        if (companyId) {
+          loadOtherOffers(offer.company_id || companyId, offerId);
+        }
+
+      } catch (error) {
+        console.error('Error loading offer details:', error);
+        document.getElementById('offerTitle').textContent = 'Error loading offer';
+        document.querySelector('.gallery-main').innerHTML =
+          '<div style="color: var(--text-muted); text-align: center; padding: 2rem;">Failed to load offer details</div>';
+      }
+    }
+
+    async function loadOtherOffers(currentCompanyId, currentOfferId) {
+      try {
+        const res = await fetch(`/admin/companies/${currentCompanyId}/offers`, {
+          headers: { Authorization: 'Bearer ' + token }
+        });
+        const offers = await res.json();
+
+        // Filter out current offer
+        const otherOffers = offers.filter(o => o.id !== parseInt(currentOfferId));
+
+        const container = document.getElementById('otherOffersList');
+
+        if (otherOffers.length === 0) {
+          container.innerHTML = '<div class="empty-state">No other offers available from this company</div>';
+          return;
+        }
+
+        container.innerHTML = otherOffers.map(offer => {
+          const imageUrl = offer.main_poster_url || (offer.main_posters && offer.main_posters[0]?.poster_url) || '/static/placeholder.jpg';
+          return `
+            <div class="offer-card" onclick="switchOffer(${offer.id})" data-offer-id="${offer.id}">
+              <img src="${constructImageUrl(imageUrl)}" class="offer-card-image" alt="${escapeHtml(offer.title)}" onerror="this.src='/static/placeholder.jpg'">
+              <div class="offer-card-content">
+                <div class="offer-card-title">${escapeHtml(offer.title)}</div>
+                <div class="offer-card-meta">
+                  ${offer.price ? `<span class="offer-card-badge">${escapeHtml(offer.price)}</span>` : ''}
+                  <span><i class="far fa-calendar"></i> ${formatDate(offer.expiry_date)}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+      } catch (error) {
+        console.error('Error loading other offers:', error);
+        document.getElementById('otherOffersList').innerHTML =
+          '<div class="empty-state">Failed to load other offers</div>';
+      }
+    }
+
+    function switchOffer(newOfferId) {
+      // Update URL without reload
+      const url = new URL(window.location);
+      url.searchParams.set('id', newOfferId);
+      window.history.pushState({}, '', url);
+
+      // Scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Update global offerId and reload
+      offerId = newOfferId;
+
+      // Mark active offer card
+      document.querySelectorAll('.offer-card').forEach(card => {
+        card.classList.remove('active');
+      });
+      document.querySelector(`[data-offer-id="${newOfferId}"]`)?.classList.add('active');
+
+      // Reload offer details
+      loadOfferDetails();
+    }
+
+    function renderGallery() {
+      const container = document.getElementById('posterContainer');
+      const indicatorsContainer = document.getElementById('indicatorsContainer');
+
+      if (!posters || posters.length === 0) {
+        container.innerHTML = '<div style="color: var(--text-secondary); text-align: center; padding: 2rem;">No images available</div>';
+        indicatorsContainer.innerHTML = '';
+        return;
+      }
+
+      // Render main image
+      container.innerHTML = `
+        <img src="${constructImageUrl(posters[0].poster_url)}" class="gallery-image" alt="Offer image">
+        <div class="hotspot-overlay">
+          ${(hotspotsByPoster[posters[0].id] || []).map(h => {
+        let coords = Array.isArray(h.coords) ? h.coords : [0, 0];
+        return `<div class="hotspot-point" style="left:${coords[0]}%; top:${coords[1]}%;" title="${escapeHtml(h.item_name)}: ${h.item_price || ''}"></div>`;
+      }).join('')}
+        </div>
+      `;
+
+      // Render indicators
+      if (posters.length > 1) {
+        indicatorsContainer.innerHTML = posters.map((_, index) => `
+          <div class="indicator-dot ${index === 0 ? 'active' : ''}" data-index="${index}"></div>
+        `).join('');
+
+        // Add indicator click events
+        document.querySelectorAll('.indicator-dot').forEach(dot => {
+          dot.addEventListener('click', () => {
+            const index = parseInt(dot.dataset.index);
+            showPoster(index);
+          });
+        });
+      }
+
+      // Add navigation events
+      document.getElementById('prevBtn').addEventListener('click', () => {
+        if (currentPosterIndex > 0) showPoster(currentPosterIndex - 1);
+      });
+
+      document.getElementById('nextBtn').addEventListener('click', () => {
+        if (currentPosterIndex < posters.length - 1) showPoster(currentPosterIndex + 1);
+      });
+    }
+
+    function showPoster(index) {
+      if (!posters || index < 0 || index >= posters.length) return;
+
+      currentPosterIndex = index;
+      const container = document.querySelector('.gallery-main');
+
+      container.innerHTML = `
+        <img src="${constructImageUrl(posters[index].poster_url)}" class="gallery-image" alt="Offer image">
+        <div class="hotspot-overlay">
+          ${(hotspotsByPoster[posters[index].id] || []).map(h => {
+        let coords = Array.isArray(h.coords) ? h.coords : [0, 0];
+        return `<div class="hotspot-point" style="left:${coords[0]}%; top:${coords[1]}%;" title="${escapeHtml(h.item_name)}: ${h.item_price || ''}"></div>`;
+      }).join('')}
+        </div>
+      `;
+
+      // Update indicators
+      document.querySelectorAll('.indicator-dot').forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === index);
+      });
+
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const productList = document.getElementById('hotspotList');
+
+      if (!posters || posters.length === 0 || currentPosterIndex >= posters.length) {
+        productList.innerHTML = '<div class="empty-state">No products available</div>';
+        return;
+      }
+
+      const currentPoster = posters[currentPosterIndex];
+      const hotspots = hotspotsByPoster[currentPoster.id] || [];
+
+      if (hotspots.length === 0) {
+        productList.innerHTML = '<div class="empty-state">No tagged products for this image</div>';
+        return;
+      }
+
+      productList.innerHTML = hotspots.map(h => {
+        let coords = Array.isArray(h.coords) ? h.coords : [0, 0];
+        return `
+          <div class="product-item">
+            ${h.item_image_url ?
+            `<img src="${constructImageUrl(h.item_image_url)}" class="product-image" alt="${escapeHtml(h.item_name)}">` :
+            `<div class="product-image" style="display: flex; align-items: center; justify-content: center; background: var(--card-bg);">
+                <i class="fas fa-image" style="color: var(--text-secondary);"></i>
+              </div>`
+          }
+            <div class="product-info">
+              <div class="product-name">${escapeHtml(h.item_name)}</div>
+              <div class="product-price">${h.item_price || 'Included'}</div>
+              <div class="product-position">Position: ${coords[0].toFixed(1)}%, ${coords[1].toFixed(1)}%</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', loadOfferDetails);
+
+    // Sidebar toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+
+    function toggleSidebar() {
+      sidebar.classList.toggle('open');
+      overlay.classList.toggle('active');
+    }
+
+    menuToggle?.addEventListener('click', toggleSidebar);
+    overlay?.addEventListener('click', toggleSidebar);
+
+    // Logout
+    document.getElementById('logout')?.addEventListener('click', () => {
+      localStorage.clear();
+      window.location.href = '/admin-frontend/';
+    });
+
+    // Set active menu item
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('.menu-item').forEach(item => item.classList.remove('active'));
+    });
+  </script>
+</body>
+
+</html>

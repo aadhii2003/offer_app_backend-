@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registration Requests - OFFER SHOWING</title>
+  <link rel="stylesheet" href="/admin-frontend/styles.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--bg-card);
+      border-radius: var(--card-radius);
+      padding: 2rem;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: var(--shadow-lg);
+    }
+  </style>
+</head>
+
+<body class="dashboard-page">
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="dashboard-container">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-text">OFFER SHOWING</div>
+      </div>
+
+      <nav class="sidebar-menu">
+        <div class="menu-header">Main</div>
+        <a href="dashboard.html" class="menu-item">
+          <span class="menu-icon"><i class="fas fa-chart-pie"></i></span> Overview
+        </a>
+
+        <div class="menu-header">Companies</div>
+        <a href="company_list.html" class="menu-item">
+          <span class="menu-icon"><i class="fas fa-list"></i></span> All Companies
+        </a>
+        <a href="company_add.html" class="menu-item">
+          <span class="menu-icon"><i class="fas fa-plus-circle"></i></span> Register Company
+        </a>
+        <a href="company_registrations.html" class="menu-item active">
+          <span class="menu-icon"><i class="fas fa-file-signature"></i></span> Requests
+        </a>
+
+        <div class="menu-header">Subscriptions</div>
+        <a href="subscription_plans.html" class="menu-item">
+          <span class="menu-icon"><i class="fas fa-gem"></i></span> Plan Management
+        </a>
+        <a href="subscription_assign.html" class="menu-item">
+          <span class="menu-icon"><i class="fas fa-user-check"></i></span> Assign Plans
+        </a>
+
+        <div class="menu-header">Content</div>
+        <a href="categories.html" class="menu-item">
+          <span class="menu-icon"><i class="fas fa-tags"></i></span> Categories
+        </a>
+      </nav>
+
+      <div class="user-profile-section">
+        <button id="logout" class="logout-btn">
+          <span><i class="fas fa-sign-out-alt"></i> Log Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="header-bar">
+        <div style="display: flex; align-items: center;">
+          <button class="mobile-menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+          <h1 class="page-title">Registration Requests</h1>
+        </div>
+      </header>
+
+      <div class="page-content fade-in">
+        <div class="manage-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h3 style="margin:0;">Pending Approvals</h3>
+            <div style="display:flex; gap:10px;">
+              <select id="statusFilter" class="form-control" style="width: auto; margin:0;">
+                <option value="">All Status</option>
+                <option value="pending">Pending</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
+              </select>
+              <button id="refreshBtn" class="btn-primary" style="width:auto; padding:0.5rem 1rem;">
+                <i class="fas fa-sync-alt"></i> Refresh
+              </button>
+            </div>
+          </div>
+
+          <div id="registrationsList" class="items-list" style="max-height:600px;">
+            <div style="text-align:center; padding:3rem; color:var(--text-muted);"><i
+                class="fas fa-spinner fa-spin fa-2x"></i></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal" id="rejectModal">
+    <div class="modal-content">
+      <h3 style="margin-bottom:1rem;">Reject Registration</h3>
+      <form id="rejectForm">
+        <input type="hidden" id="rejectRegId">
+        <div class="form-group">
+          <label style="display:block; margin-bottom:8px;">Reason (Optional)</label>
+          <textarea id="rejectionReason" class="form-control" rows="4"
+            placeholder="Enter reason for rejection..."></textarea>
+        </div>
+        <div style="display:flex; gap:10px; margin-top:1.5rem;">
+          <button type="submit" class="btn-primary" style="background:var(--error);">Confirm Rejection</button>
+          <button type="button" class="btn-primary" id="closeModal" onclick="closeModal()"
+            style="background:var(--secondary);">Cancel</button>
+        </div>
+        <div id="rejectMsg" class="message" style="margin-top:1rem;"></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/admin-frontend/company_registrations.js"></script>
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+
+    function toggleSidebar() {
+      sidebar.classList.toggle('open');
+      overlay.style.display = sidebar.classList.contains('open') ? 'block' : 'none';
+    }
+    menuToggle?.addEventListener('click', toggleSidebar);
+    overlay?.addEventListener('click', toggleSidebar);
+
+    function closeModal() {
+      document.getElementById('rejectModal').classList.remove('show');
+    }
+  </script>
+</body>
+
+</html>

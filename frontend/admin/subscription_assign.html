@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Assign Subscriptions - OFFER SHOWING ADMIN</title>
+    <link rel="stylesheet" href="/admin-frontend/styles.css" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="dashboard-page">
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="dashboard-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-text">OFFER SHOWING</div>
+            </div>
+            <nav class="sidebar-menu">
+                <div class="menu-header">Main</div>
+                <a href="dashboard.html" class="menu-item">
+                    <span class="menu-icon"><i class="fas fa-chart-pie"></i></span> Overview
+                </a>
+                <div class="menu-header">Companies</div>
+                <a href="company_list.html" class="menu-item">
+                    <span class="menu-icon"><i class="fas fa-list"></i></span> All Companies
+                </a>
+                <a href="company_add.html" class="menu-item">
+                    <span class="menu-icon"><i class="fas fa-plus-circle"></i></span> Register Company
+                </a>
+                <a href="company_registrations.html" class="menu-item">
+                    <span class="menu-icon"><i class="fas fa-file-signature"></i></span> Requests
+                </a>
+                <div class="menu-header">Subscriptions</div>
+                <a href="subscription_plans.html" class="menu-item">
+                    <span class="menu-icon"><i class="fas fa-gem"></i></span> Plan Management
+                </a>
+                <a href="subscription_assign.html" class="menu-item active">
+                    <span class="menu-icon"><i class="fas fa-user-check"></i></span> Assign Plans
+                </a>
+                <div class="menu-header">Content</div>
+                <a href="categories.html" class="menu-item">
+                    <span class="menu-icon"><i class="fas fa-tags"></i></span> Categories
+                </a>
+            </nav>
+            <div class="user-profile-section">
+                <button id="logout" class="logout-btn">
+                    <span><i class="fas fa-sign-out-alt"></i> Log Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="header-bar">
+                <div style="display: flex; align-items: center;">
+                    <button class="mobile-menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+                    <h1 class="page-title">Assign Subscriptions</h1>
+                </div>
+            </header>
+
+            <div class="page-content fade-in">
+                <div class="management-grid">
+                    <!-- Company Assignment -->
+                    <div class="manage-card">
+                        <h3><i class="fas fa-building" style="margin-right:10px;"></i> Assign to Company</h3>
+                        <form id="assignForm">
+                            <div class="form-group">
+                                <label>Select Company</label>
+                                <select id="assign_company" class="form-control" required></select>
+                            </div>
+                            <div class="form-group">
+                                <label>Select Plan</label>
+                                <select id="assign_plan" class="form-control" required></select>
+                            </div>
+                            <div class="form-group">
+                                <label>Duration (Optional Days)</label>
+                                <input type="number" id="assign_days" class="form-control"
+                                    placeholder="Defaults to plan validity" />
+                            </div>
+                            <button type="submit" class="btn-primary" style="height:50px;">Assign Company
+                                Subscription</button>
+                            <div id="assignMsg" class="message" style="margin-top:1rem; text-align:center;"></div>
+                        </form>
+                    </div>
+
+                    <!-- Branch Assignment -->
+                    <div class="manage-card">
+                        <h3><i class="fas fa-code-branch" style="margin-right:10px;"></i> Assign to Branch</h3>
+                        <form id="assignBranchForm">
+                            <div class="form-group">
+                                <label>Select Company</label>
+                                <select id="branch_company" class="form-control" required></select>
+                            </div>
+                            <div class="form-group">
+                                <label>Select Branch</label>
+                                <select id="branch_select" class="form-control" required disabled>
+                                    <option value="">-- Choose Branch --</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Select Plan</label>
+                                <select id="branch_plan" class="form-control" required></select>
+                            </div>
+                            <button type="submit" class="btn-primary" style="height:50px;" id="branchSubmitBtn"
+                                disabled>Assign Branch Subscription</button>
+                            <div id="branchAssignMsg" class="message" style="margin-top:1rem; text-align:center;"></div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="manage-card" style="margin-top:2rem; height: auto;">
+                    <h3><i class="fas fa-history" style="margin-right:10px;"></i> Recent Assignments</h3>
+                    <div id="recentAssignments" class="items-list" style="max-height: 400px; overflow-y: auto;">
+                        Loading...</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/admin-frontend/app.js"></script>
+    <script>
+        const token = localStorage.getItem('d4d_token');
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('open');
+            overlay.style.display = sidebar.classList.contains('open') ? 'block' : 'none';
+        }
+        menuToggle?.addEventListener('click', toggleSidebar);
+        overlay?.addEventListener('click', toggleSidebar);
+
+        function escapeHtml(s) {
+            return String(s || '').replace(/[&<>'"]/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
+
+        async function loadInitialData() {
+            try {
+                // Load Companies
+                const compRes = await fetch('/admin/companies', { headers: { Authorization: 'Bearer ' + token } });
+                const companies = await compRes.json();
+                const compSelects = [document.getElementById('assign_company'), document.getElementById('branch_company')];
+
+                companies.forEach(c => {
+                    compSelects.forEach(s => {
+                        const opt = new Option(c.name, c.id);
+                        s.add(opt);
+                    });
+                });
+
+                // Load Plans
+                const planRes = await fetch('/admin/subscription-plans', { headers: { Authorization: 'Bearer ' + token } });
+                const plans = await planRes.json();
+                const planSelects = [document.getElementById('assign_plan'), document.getElementById('branch_plan')];
+
+                plans.forEach(p => {
+                    if (p.is_active) {
+                        planSelects.forEach(s => {
+                            const opt = new Option(`${p.name} ($${p.price})`, p.id);
+                            s.add(opt);
+                        });
+                    }
+                });
+
+                loadRecent();
+            } catch (e) { console.error(e); }
+        }
+
+        document.getElementById('branch_company').addEventListener('change', async function () {
+            const cid = this.value;
+            const branchSelect = document.getElementById('branch_select');
+            const submitBtn = document.getElementById('branchSubmitBtn');
+
+            branchSelect.innerHTML = '<option value="">-- Choose Branch --</option>';
+            if (!cid) {
+                branchSelect.disabled = true;
+                submitBtn.disabled = true;
+                return;
+            }
+
+            const res = await fetch(`/admin/companies/${cid}/branches`, { headers: { Authorization: 'Bearer ' + token } });
+            const branches = await res.json();
+            branches.forEach(b => branchSelect.add(new Option(b.name, b.id)));
+            branchSelect.disabled = false;
+            submitBtn.disabled = false;
+        });
+
+        document.getElementById('assignForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const cid = document.getElementById('assign_company').value;
+            const pid = document.getElementById('assign_plan').value;
+            const days = document.getElementById('assign_days').value;
+
+            const res = await fetch(`/admin/companies/${cid}/subscription`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+                body: JSON.stringify({ plan_id: parseInt(pid), custom_validity_days: days ? parseInt(days) : null })
+            });
+            if (res.ok) {
+                document.getElementById('assignMsg').textContent = "Assigned successfully!";
+                document.getElementById('assignMsg').className = "message success show";
+                loadRecent();
+            }
+        });
+
+        document.getElementById('assignBranchForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const bid = document.getElementById('branch_select').value;
+            const pid = document.getElementById('branch_plan').value;
+
+            const res = await fetch(`/admin/branches/${bid}/subscription`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+                body: JSON.stringify({ plan_id: parseInt(pid) })
+            });
+            if (res.ok) {
+                document.getElementById('branchAssignMsg').textContent = "Assigned to branch!";
+                document.getElementById('branchAssignMsg').className = "message success show";
+                loadRecent();
+            }
+        });
+
+        async function loadRecent() {
+            const list = document.getElementById('recentAssignments');
+            list.innerHTML = '';
+            // Note: Using the improved /admin/companies endpoint that returns sub info
+            const res = await fetch('/admin/companies', { headers: { Authorization: 'Bearer ' + token } });
+            const companies = await res.json();
+
+            companies.filter(c => c.subscription).forEach(c => {
+                const item = document.createElement('div');
+                item.className = 'item';
+                item.innerHTML = `
+                <div class="item-info">
+                    <div class="item-name">${escapeHtml(c.name)}</div>
+                    <div class="item-details">
+                        <span style="color:var(--primary); font-weight:600;">${escapeHtml(c.subscription.plan_name)}</span> • 
+                        Expires: ${new Date(c.subscription.expires_at).toLocaleDateString()}
+                    </div>
+                </div>
+                <div class="item-actions">
+                    <span class="status-badge ${c.subscription.is_active ? 'status-active' : 'status-pending'}">
+                        ${c.subscription.is_active ? 'Active' : 'Expired'}
+                    </span>
+                </div>
+            `;
+                list.appendChild(item);
+            });
+        }
+
+        loadInitialData();
+    </script>
+</body>
+
+</html>

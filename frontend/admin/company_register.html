@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Company Management - D4D Luxury</title>
+  <link rel="stylesheet" href="/admin-frontend/styles.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="dashboard-page">
+
+  <!-- Mobile Overlay -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-text">OFFER SHOWING ADMIN</div>
+      </div>
+
+      <div class="user-profile-section" style="text-align: center; border-top: none; padding-bottom: 0;">
+        <div class="user-avatar" style="width: 60px; height: 60px; margin: 0 auto 10px; font-size: 1.5rem;">A</div>
+        <div style="color: var(--text-main); font-weight: 600;">Admin User</div>
+        <div style="color: var(--text-muted); font-size: 0.8rem;">Super Admin</div>
+      </div>
+
+      <nav class="sidebar-menu">
+        <div
+          style="padding: 0 1.5rem; margin-bottom: 0.5rem; font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">
+          Main Menu</div>
+        <a href="dashboard.html" class="menu-item" id="menu-dashboard">
+          <span class="menu-icon"><i class="fas fa-chart-pie"></i></span> Overview
+        </a>
+        <a href="company_register.html" class="menu-item active" id="menu-companies">
+          <span class="menu-icon"><i class="fas fa-building"></i></span> Companies
+        </a>
+        <a href="categories.html" class="menu-item" id="menu-categories">
+          <span class="menu-icon"><i class="fas fa-tags"></i></span> Categories
+        </a>
+        <a href="company_registrations.html" class="menu-item" id="menu-registrations">
+          <span class="menu-icon"><i class="fas fa-file-signature"></i></span> Registrations
+        </a>
+        <a href="subscription.html" class="menu-item" id="menu-subscriptions">
+          <span class="menu-icon"><i class="fas fa-gem"></i></span> Subscriptions
+        </a>
+        <a href="profile.html" class="menu-item" id="menu-profile">
+          <span class="menu-icon"><i class="fas fa-user"></i></span> Profile
+        </a>
+      </nav>
+
+      <div class="user-profile-section">
+        <button id="logout" class="logout-btn">
+          <span><i class="fas fa-sign-out-alt"></i> Log Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Header -->
+      <header class="header-bar">
+        <div style="display: flex; align-items: center;">
+          <button class="mobile-menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+          <h1 class="page-title">Company Management</h1>
+        </div>
+
+        <div class="user-info">
+          <div style="text-align: right; margin-right: 10px;" class="d-md-block">
+            <div style="font-size: 0.9rem; font-weight: 500;">admin@d4d.com</div>
+            <div style="font-size: 0.75rem; color: var(--success);">Online</div>
+          </div>
+          <a href="profile.html" style="text-decoration: none; color: inherit;">
+            <div class="user-avatar">AD</div>
+          </a>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <div class="page-content fade-in">
+
+        <!-- Stats -->
+        <div class="stats-container" id="statsContainer">
+          <div class="stat-card">
+            <div class="stat-icon blue"><i class="fas fa-building"></i></div>
+            <div class="stat-info">
+              <h3 id="totalCompanies">0</h3>
+              <p>Total Companies</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green"><i class="fas fa-check-circle"></i></div>
+            <div class="stat-info">
+              <h3 id="activeCompanies">0</h3>
+              <p>Active Companies</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon red"><i class="fas fa-times-circle"></i></div>
+            <div class="stat-info">
+              <h3 id="inactiveCompanies">0</h3>
+              <p>Inactive</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon purple"><i class="fas fa-globe"></i></div>
+            <div class="stat-info">
+              <h3 id="countriesCount">0</h3>
+              <p>Countries</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="management-grid">
+          <!-- Register Form -->
+          <div class="manage-card">
+            <h3><i class="fas fa-plus-circle" style="color:var(--primary); margin-right:10px;"></i> Register New Company
+            </h3>
+            <form id="regForm">
+              <div class="form-group">
+                <input type="text" id="c_name" class="form-control" placeholder="Company Name" required>
+              </div>
+              <div class="form-group">
+                <input type="email" id="c_email" class="form-control" placeholder="Login Email" required>
+              </div>
+              <div class="form-group">
+                <input type="password" id="c_pass" class="form-control" placeholder="Password" required>
+              </div>
+              <div class="form-group">
+                <select id="c_country" class="form-control" required>
+                  <option value="">Select Country</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <select id="c_city" class="form-control" required disabled>
+                  <option value="">Select City</option>
+                </select>
+              </div>
+              <button type="submit" class="btn-primary" style="width:100%;"><i class="fas fa-user-plus"></i> Register
+                Company</button>
+              <div id="regMsg" class="message"></div>
+            </form>
+          </div>
+
+          <!-- Company List -->
+          <div class="manage-card">
+            <h3><i class="fas fa-list" style="color:var(--primary); margin-right:10px;"></i> Registered Companies</h3>
+            <div id="compList" class="items-list">Loading companies...</div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="/admin-frontend/app.js"></script>
+  <script>
+    // Mobile menu logic
+    const menuToggle = document.getElementById('menuToggle');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+
+    function toggleSidebar() {
+      sidebar.classList.toggle('open');
+      overlay.classList.toggle('active');
+    }
+
+    menuToggle?.addEventListener('click', toggleSidebar);
+    overlay?.addEventListener('click', toggleSidebar);
+
+    // Load countries and cities from API
+    async function loadCountries() {
+        try {
+            const res = await fetch('/users/countries');
+            const countries = await res.json();
+            
+            const countrySelect = document.getElementById('c_country');
+            countrySelect.innerHTML = '<option value="">Select Country</option>';
+            
+            countries.forEach(country => {
+                const option = document.createElement('option');
+                option.value = country.id;
+                option.textContent = country.name;
+                countrySelect.appendChild(option);
+            });
+        } catch (error) {
+            console.error('Error loading countries:', error);
+        }
+    }
+
+    async function loadCities(countryId) {
+        try {
+            const res = await fetch(`/users/cities?country_id=${countryId}`);
+            const cities = await res.json();
+            
+            const citySelect = document.getElementById('c_city');
+            citySelect.innerHTML = '<option value="">Select City</option>';
+            
+            if (cities.length > 0) {
+                citySelect.disabled = false;
+                cities.forEach(city => {
+                    const option = document.createElement('option');
+                    option.value = city.id;
+                    option.textContent = city.name;
+                    citySelect.appendChild(option);
+                });
+            } else {
+                citySelect.disabled = true;
+            }
+        } catch (error) {
+            console.error('Error loading cities:', error);
+        }
+    }
+
+    // Initialize countries dropdown on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        loadCountries();
+    });
+
+    // Update cities dropdown when country changes
+    document.getElementById('c_country').addEventListener('change', function () {
+      const countryId = this.value;
+      const citySelect = document.getElementById('c_city');
+      citySelect.innerHTML = '<option value="">Select City</option>';
+      
+      if (countryId) {
+          loadCities(countryId);
+      } else {
+          citySelect.disabled = true;
+      }
+    });
+
+    const token = localStorage.getItem('d4d_token');
+    if (!token) window.location.href = '/admin-frontend/';
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      const div = document.createElement('div');
+      div.innerText = text; // Safer than textContent for basic escaping context
+      return div.innerHTML;
+    }
+
+    // Load statistics
+    async function loadStats() {
+      try {
+        const res = await fetch('/admin/companies', { headers: { Authorization: 'Bearer ' + token } });
+        const companies = await res.json();
+        if (!res.ok || !Array.isArray(companies)) throw new Error();
+
+        // Update stats
+        document.getElementById('totalCompanies').textContent = companies.length;
+
+        const activeCount = companies.filter(c => c.is_active).length;
+        document.getElementById('activeCompanies').textContent = activeCount;
+        document.getElementById('inactiveCompanies').textContent = companies.length - activeCount;
+
+        // Get unique countries
+        const countries = [...new Set(companies.map(c => c.country).filter(Boolean))];
+        document.getElementById('countriesCount').textContent = countries.length;
+      } catch (err) {
+        console.error('Error loading stats:', err);
+      }
+    }
+
+    async function loadCompanies() {
+      const list = document.getElementById('compList');
+      list.innerHTML = '<p style="color:var(--text-muted); text-align:center;"><i class="fas fa-spinner fa-spin"></i> Loading...</p>';
+
+      try {
+        const res = await fetch('/admin/companies', { headers: { Authorization: 'Bearer ' + token } });
+        const companies = await res.json();
+        if (!res.ok || !Array.isArray(companies)) throw new Error();
+
+        if (companies.length === 0) {
+          list.innerHTML = '<p class="text-center" style="color:var(--text-muted)">No companies yet.</p>';
+          return;
+        }
+
+        list.innerHTML = '';
+        companies.forEach(c => {
+          const item = document.createElement('div');
+          item.className = 'item'; // Matches styles.css
+          item.innerHTML = `
+            <div class="item-info">
+              <div class="item-name">${escapeHtml(c.name)}</div>
+              <div class="item-details">${escapeHtml(c.email)}</div>
+              ${c.country ? `<div class="item-details"><i class="fas fa-map-marker-alt"></i> ${escapeHtml(c.country)}${c.location ? `, ${escapeHtml(c.location)}` : ''}</div>` : ''}
+            </div>
+            <div class="item-actions" style="display:flex; gap:8px; align-items:center;">
+              <span class="status-badge ${c.is_active ? 'status-active' : 'status-pending'}">
+                ${c.is_active ? 'Active' : 'Disabled'}
+              </span>
+              <button onclick="viewCompanyDetails(${c.id})" 
+                      class="btn-primary" style="padding:0.4rem 0.8rem; font-size:0.8rem;">
+                View
+              </button>
+              <button onclick="toggleStatus(${c.id}, ${!c.is_active})" 
+                      class="btn-primary" 
+                      style="background:${c.is_active ? 'var(--error)' : 'var(--success)'}; padding:0.4rem 0.8rem; font-size:0.8rem;">
+                ${c.is_active ? 'Disable' : 'Enable'}
+              </button>
+            </div>
+          `;
+          list.appendChild(item);
+        });
+      } catch {
+        list.innerHTML = '<p style="color:var(--error); text-align:center;">Failed to load companies.</p>';
+      }
+    }
+
+    async function toggleStatus(id, activate) {
+      if (!confirm(`Are you sure you want to ${activate ? 'ENABLE' : 'DISABLE'} this company?`)) return;
+
+      try {
+        const res = await fetch(`/admin/companies/${id}/status`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+          body: JSON.stringify({ is_active: activate })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Failed');
+        // alert(data.msg || 'Status updated!'); // Optional
+        loadCompanies();
+        loadStats();
+      } catch (e) {
+        alert('Error: ' + e.message);
+      }
+    }
+
+    function viewCompanyDetails(companyId) {
+      window.location.href = `company_details.html?id=${companyId}`;
+    }
+
+    document.getElementById('regForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = e.target.querySelector('button');
+      const msg = document.getElementById('regMsg');
+      btn.disabled = true;
+      msg.textContent = '';
+      msg.className = 'message';
+
+      const payload = {
+        name: document.getElementById('c_name').value.trim(),
+        email: document.getElementById('c_email').value.trim(),
+        password: document.getElementById('c_pass').value,
+        country: document.getElementById('c_country').options[document.getElementById('c_country').selectedIndex].text,
+        city: document.getElementById('c_city').options[document.getElementById('c_city').selectedIndex].text,
+        country_id: parseInt(document.getElementById('c_country').value),
+        city_id: parseInt(document.getElementById('c_city').value)
+      };
+
+      try {
+        const res = await fetch('/admin/register-company', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Failed');
+
+        msg.textContent = 'Company registered successfully!';
+        msg.className = 'message success show';
+        e.target.reset();
+        loadCompanies();
+        loadStats();
+      } catch (err) {
+        msg.textContent = err.message;
+        msg.className = 'message error show';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // Load initial data
+    loadCompanies();
+    loadStats();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Categories Management - OFFER SHOWING</title>
+    <link rel="stylesheet" href="/admin-frontend/styles.css" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        @keyframes subtle-pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.02); }
+        }
+        
+        .category-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .subcategory-item {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        button[onclick*="openEdit"] {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* Delete button specific styles */
+        button[onclick*="confirmDelete"] {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        button[onclick*="confirmDelete"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3) !important;
+        }
+        
+        button[onclick*="confirmDelete"]:active {
+            transform: translateY(0);
+        }
+        
+        /* Loading spinner for delete buttons */
+        .fa-spinner {
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Disabled button state */
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        /* Grid scrollbar styling */
+        #catList::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        #catList::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+        
+        #catList::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 4px;
+        }
+        
+        #catList::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+        
+        /* Subcategory scrollable area */
+        .subcategory-item {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .subcategory-item:hover {
+            background: #ffffff;
+            transform: translateX(2px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        
+        /* Category card equal height */
+        .category-card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+    </style>
+</head>
+
+<body class="dashboard-page">
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-text">OFFER SHOWING</div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <div class="menu-header">Main</div>
+                <a href="dashboard.html" class="menu-item" id="menu-dashboard">
+                    <span class="menu-icon"><i class="fas fa-chart-pie"></i></span> Overview
+                </a>
+
+                <div class="menu-header">Companies</div>
+                <a href="company_list.html" class="menu-item" id="menu-companies-list">
+                    <span class="menu-icon"><i class="fas fa-list"></i></span> All Companies
+                </a>
+                <a href="company_add.html" class="menu-item" id="menu-companies-add">
+                    <span class="menu-icon"><i class="fas fa-plus-circle"></i></span> Register Company
+                </a>
+                <a href="company_registrations.html" class="menu-item" id="menu-registrations">
+                    <span class="menu-icon"><i class="fas fa-file-signature"></i></span> Requests
+                </a>
+
+                <div class="menu-header">Subscriptions</div>
+                <a href="subscription_plans.html" class="menu-item" id="menu-subs-plans">
+                    <span class="menu-icon"><i class="fas fa-gem"></i></span> Plan Management
+                </a>
+                <a href="subscription_assign.html" class="menu-item" id="menu-subs-assign">
+                    <span class="menu-icon"><i class="fas fa-user-check"></i></span> Assign Plans
+                </a>
+
+                <div class="menu-header">Content</div>
+                <a href="categories.html" class="menu-item active" id="menu-categories">
+                    <span class="menu-icon"><i class="fas fa-tags"></i></span> Categories
+                </a>
+                
+                <a href="profile.html" class="menu-item" id="menu-profile">
+                    <span class="menu-icon"><i class="fas fa-user"></i></span> Profile
+                </a>
+            </nav>
+
+            <div class="user-profile-section">
+                <button id="logout" class="logout-btn">
+                    <span><i class="fas fa-sign-out-alt"></i> Log Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header-bar">
+                <div style="display: flex; align-items: center;">
+                    <button class="mobile-menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+                    <h1 class="page-title">Inventory Categories</h1>
+                </div>
+                <div class="user-info">
+                    <div style="text-align: right; margin-right: 10px;" class="d-md-block">
+                        <div style="font-size: 0.9rem; font-weight: 500;">admin@d4d.com</div>
+                        <div style="font-size: 0.75rem; color: var(--success);">Online</div>
+                    </div>
+                    <a href="profile.html" style="text-decoration: none; color: inherit;">
+                        <div class="user-avatar">AD</div>
+                    </a>
+                </div>
+            </header>
+
+            <div class="page-content fade-in">
+                <!-- Header Section -->
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid var(--border-color);">
+                    <div>
+                        <h1 style="margin: 0; font-size: 2rem; font-weight: 700; color: var(--text-main);">Category Management</h1>
+                        <p style="margin: 8px 0 0 0; color: var(--text-muted); font-size: 1.1rem;">Organize your inventory with categories and subcategories</p>
+                    </div>
+                    <div style="display: flex; gap: 12px;">
+                        <button onclick="document.getElementById('catForm').scrollIntoView({behavior: 'smooth'})" 
+                                style="background: var(--primary); color: white; border: none; border-radius: 8px; padding: 12px 20px; font-size: 1rem; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); transition: all 0.2s;">
+                            <i class="fas fa-plus"></i> Add Category
+                        </button>
+                        <button onclick="document.getElementById('subForm').scrollIntoView({behavior: 'smooth'})" 
+                                style="background: #4b5563; color: white; border: none; border-radius: 8px; padding: 12px 20px; font-size: 1rem; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); transition: all 0.2s;">
+                            <i class="fas fa-plus-circle"></i> Add Subcategory
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Categories Grid -->
+                <div style="margin-bottom: 2.5rem;">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 1.5rem;">
+                        <i class="fas fa-tags" style="font-size: 1.5rem; color: var(--primary);"></i>
+                        <h2 style="margin: 0; font-size: 1.5rem; font-weight: 600; color: var(--text-main);">Categories & Subcategories</h2>
+                        <div id="categoryCount" style="background: var(--primary); color: white; border-radius: 20px; padding: 4px 12px; font-size: 0.9rem; font-weight: 600;"></div>
+                    </div>
+                    
+                    <div id="catList" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 24px;">
+                        <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--text-muted);">
+                            <i class="fas fa-spinner fa-spin fa-3x" style="margin-bottom: 1rem;"></i>
+                            <p style="font-size: 1.1rem; margin: 0;">Loading categories...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Management Forms Section -->
+                <div style="background: white; border-radius: 16px; padding: 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid var(--border-color);">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color);">
+                        <i class="fas fa-tools" style="font-size: 1.5rem; color: var(--text-main);"></i>
+                        <h2 style="margin: 0; font-size: 1.5rem; font-weight: 600; color: var(--text-main);">Management Tools</h2>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                        <!-- Add Category Form -->
+                        <div style="background: var(--bg-input); padding: 1.8rem; border-radius: 12px; border: 1px solid var(--border-color);">
+                            <h3 style="margin: 0 0 1.5rem 0; font-size: 1.3rem; font-weight: 600; color: var(--text-main); display: flex; align-items: center; gap: 10px;">
+                                <i class="fas fa-folder-plus" style="color: var(--primary);"></i>
+                                Create New Category
+                            </h3>
+                            
+                            <form id="catForm">
+                                <div class="form-group" style="margin-bottom: 1.5rem;">
+                                    <label style="font-size: 1rem; color: var(--text-main); display: block; margin-bottom: 8px; font-weight: 500;">Category Name</label>
+                                    <input type="text" class="form-control" id="cat_name" placeholder="e.g. Electronics, Fashion, Home & Garden" required 
+                                           style="width: 100%; padding: 12px; font-size: 1rem; border-radius: 8px; border: 2px solid var(--border-color); transition: border-color 0.2s;" />
+                                </div>
+                                
+                                <div class="form-group" style="margin-bottom: 1.5rem;">
+                                    <label style="font-size: 1rem; color: var(--text-main); display: block; margin-bottom: 8px; font-weight: 500;">Category Image (Optional)</label>
+                                    <input type="file" class="form-control" id="cat_image" accept="image/*" 
+                                           style="width: 100%; padding: 10px; border-radius: 8px; border: 2px dashed var(--border-color); background: white;" />
+                                    <p style="font-size: 0.85rem; color: var(--text-muted); margin: 8px 0 0 0;">JPG, PNG, GIF files up to 5MB</p>
+                                    <div id="cat_image_preview" style="margin-top: 15px; display: none;">
+                                        <p style="font-size: 0.9rem; color: var(--text-main); margin: 0 0 8px 0; font-weight: 500;">Image Preview:</p>
+                                        <img src="" alt="Preview" style="max-width: 150px; max-height: 150px; border-radius: 10px; border: 2px solid var(--border-color); box-shadow: 0 4px 12px rgba(0,0,0,0.1);" />
+                                    </div>
+                                </div>
+                                
+                                <button type="submit" class="btn-primary" 
+                                        style="width: 100%; padding: 14px; font-size: 1.1rem; font-weight: 600; border-radius: 8px; background: var(--primary); color: white; border: none; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 12px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center; gap: 8px;">
+                                    <i class="fas fa-plus-circle"></i> Create Category
+                                </button>
+                                
+                                <div id="cat_msg" class="message" style="margin-top: 1.2rem; padding: 12px; border-radius: 8px;"></div>
+                            </form>
+                        </div>
+
+                        <!-- Add Subcategory Form -->
+                        <div style="background: var(--bg-input); padding: 1.8rem; border-radius: 12px; border: 1px solid var(--border-color);">
+                            <h3 style="margin: 0 0 1.5rem 0; font-size: 1.3rem; font-weight: 600; color: var(--text-main); display: flex; align-items: center; gap: 10px;">
+                                <i class="fas fa-folder-open" style="color: #4b5563;"></i>
+                                Create New Subcategory
+                            </h3>
+                            
+                            <form id="subForm">
+                                <div class="form-group" style="margin-bottom: 1.5rem;">
+                                    <label style="font-size: 1rem; color: var(--text-main); display: block; margin-bottom: 8px; font-weight: 500;">Parent Category</label>
+                                    <select class="form-control" id="sub_cat_select" required 
+                                            style="width: 100%; padding: 12px; font-size: 1rem; border-radius: 8px; border: 2px solid var(--border-color); background: white; transition: border-color 0.2s;">
+                                        <option value="">Select a category...</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group" style="margin-bottom: 1.5rem;">
+                                    <label style="font-size: 1rem; color: var(--text-main); display: block; margin-bottom: 8px; font-weight: 500;">Subcategory Name</label>
+                                    <input type="text" class="form-control" id="sub_name" placeholder="e.g. Smartphones, Laptops, Cameras" required 
+                                           style="width: 100%; padding: 12px; font-size: 1rem; border-radius: 8px; border: 2px solid var(--border-color); transition: border-color 0.2s;" />
+                                </div>
+                                
+                                <div class="form-group" style="margin-bottom: 1.5rem;">
+                                    <label style="font-size: 1rem; color: var(--text-main); display: block; margin-bottom: 8px; font-weight: 500;">Subcategory Image (Optional)</label>
+                                    <input type="file" class="form-control" id="sub_image" accept="image/*" 
+                                           style="width: 100%; padding: 10px; border-radius: 8px; border: 2px dashed var(--border-color); background: white;" />
+                                    <p style="font-size: 0.85rem; color: var(--text-muted); margin: 8px 0 0 0;">JPG, PNG, GIF files up to 5MB</p>
+                                    <div id="sub_image_preview" style="margin-top: 15px; display: none;">
+                                        <p style="font-size: 0.9rem; color: var(--text-main); margin: 0 0 8px 0; font-weight: 500;">Image Preview:</p>
+                                        <img src="" alt="Preview" style="max-width: 150px; max-height: 150px; border-radius: 10px; border: 2px solid var(--border-color); box-shadow: 0 4px 12px rgba(0,0,0,0.1);" />
+                                    </div>
+                                </div>
+                                
+                                <button type="submit" class="btn-primary" 
+                                        style="width: 100%; padding: 14px; font-size: 1.1rem; font-weight: 600; border-radius: 8px; background: #4b5563; color: white; border: none; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 12px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center; gap: 8px;">
+                                    <i class="fas fa-plus-circle"></i> Create Subcategory
+                                </button>
+                                
+                                <div id="sub_msg" class="message" style="margin-top: 1.2rem; padding: 12px; border-radius: 8px;"></div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Edit Category Modal -->
+    <div class="modal-overlay" id="editCategoryModal">
+        <div class="modal-card" style="max-width: 600px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 2px solid var(--border-color);">
+                <h3 style="margin: 0; font-size: 1.5rem; font-weight: 700; color: var(--text-main);">Edit Category</h3>
+                <button onclick="closeEditCategoryModal()" style="background: none; border: none; font-size: 1.8rem; cursor: pointer; color: var(--text-muted); transition: color 0.2s;">&times;</button>
+            </div>
+            <form id="editCategoryForm">
+                <input type="hidden" id="edit_category_id">
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <label style="font-size: 1rem; color: var(--text-main); display: block; margin-bottom: 8px; font-weight: 600;">Category Name</label>
+                    <input type="text" class="form-control" id="edit_category_name" placeholder="e.g. Luxury Watches" required style="padding: 12px; font-size: 1rem; border-radius: 8px; border: 2px solid var(--border-color); transition: border-color 0.2s;" />
+                </div>
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <label style="font-size: 1rem; color: var(--text-main); display: block; margin-bottom: 8px; font-weight: 600;">Category Image</label>
+                    <div style="display: flex; gap: 20px; align-items: flex-start;">
+                        <div style="flex: 1;">
+                            <input type="file" class="form-control" id="edit_category_image" accept="image/*" style="padding: 10px; border-radius: 8px; border: 2px dashed var(--border-color); background: var(--bg-input);" />
+                            <p style="font-size: 0.85rem; color: var(--text-muted); margin: 8px 0 0 0;">Supported formats: JPG, PNG, GIF (Max 5MB)</p>
+                            <div id="edit_category_image_preview" style="margin-top: 15px; display: none;">
+                                <p style="font-size: 0.9rem; color: var(--text-main); margin: 0 0 8px 0; font-weight: 500;">New Image Preview:</p>
+                                <img src="" alt="Preview" style="max-width: 150px; max-height: 150px; border-radius: 10px; border: 2px solid var(--border-color); box-shadow: 0 4px 12px rgba(0,0,0,0.1);" />
+                            </div>
+                        </div>
+                        <div id="edit_category_current_image" style="flex-shrink: 0; display: none;">
+                            <p style="font-size: 0.9rem; color: var(--text-main); margin: 0 0 8px 0; font-weight: 500;">Current Image:</p>
+                            <img src="" alt="Current" style="width: 150px; height: 150px; border-radius: 10px; border: 2px solid var(--border-color); box-shadow: 0 4px 12px rgba(0,0,0,0.1); object-fit: cover;" />
+                        </div>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 12px; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+                    <button type="submit" class="btn-primary" style="flex: 1; padding: 14px; font-size: 1.1rem; font-weight: 600; border-radius: 8px; background: var(--primary); color: white; border: none; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+                        <i class="fas fa-save" style="margin-right: 8px;"></i> Update Category
+                    </button>
+                    <button type="button" onclick="closeEditCategoryModal()" class="btn-form" style="flex: 1; padding: 14px; font-size: 1.1rem; font-weight: 600; border-radius: 8px; background: #6b7280; color: white; border: none; cursor: pointer; transition: all 0.2s;">
+                        <i class="fas fa-times" style="margin-right: 8px;"></i> Cancel
+                    </button>
+                </div>
+                <div id="edit_category_msg" class="message" style="margin-top: 1.5rem; padding: 12px; border-radius: 8px;"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Subcategory Modal -->
+    <div class="modal-overlay" id="editSubcategoryModal">
+        <div class="modal-card" style="max-width: 600px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 2px solid var(--border-color);">
+                <h3 style="margin: 0; font-size: 1.5rem; font-weight: 700; color: var(--text-main);">Edit Subcategory</h3>
+                <button onclick="closeEditSubcategoryModal()" style="background: none; border: none; font-size: 1.8rem; cursor: pointer; color: var(--text-muted); transition: color 0.2s;">&times;</button>
+            </div>
+            <form id="editSubcategoryForm">
+                <input type="hidden" id="edit_subcategory_id">
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <label style="font-size: 1rem; color: var(--text-main); display: block; margin-bottom: 8px; font-weight: 600;">Subcategory Name</label>
+                    <input type="text" class="form-control" id="edit_subcategory_name" placeholder="e.g. Automatic" required style="padding: 12px; font-size: 1rem; border-radius: 8px; border: 2px solid var(--border-color); transition: border-color 0.2s;" />
+                </div>
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <label style="font-size: 1rem; color: var(--text-main); display: block; margin-bottom: 8px; font-weight: 600;">Subcategory Image</label>
+                    <div style="display: flex; gap: 20px; align-items: flex-start;">
+                        <div style="flex: 1;">
+                            <input type="file" class="form-control" id="edit_subcategory_image" accept="image/*" style="padding: 10px; border-radius: 8px; border: 2px dashed var(--border-color); background: var(--bg-input);" />
+                            <p style="font-size: 0.85rem; color: var(--text-muted); margin: 8px 0 0 0;">Supported formats: JPG, PNG, GIF (Max 5MB)</p>
+                            <div id="edit_subcategory_image_preview" style="margin-top: 15px; display: none;">
+                                <p style="font-size: 0.9rem; color: var(--text-main); margin: 0 0 8px 0; font-weight: 500;">New Image Preview:</p>
+                                <img src="" alt="Preview" style="max-width: 150px; max-height: 150px; border-radius: 10px; border: 2px solid var(--border-color); box-shadow: 0 4px 12px rgba(0,0,0,0.1);" />
+                            </div>
+                        </div>
+                        <div id="edit_subcategory_current_image" style="flex-shrink: 0; display: none;">
+                            <p style="font-size: 0.9rem; color: var(--text-main); margin: 0 0 8px 0; font-weight: 500;">Current Image:</p>
+                            <img src="" alt="Current" style="width: 150px; height: 150px; border-radius: 10px; border: 2px solid var(--border-color); box-shadow: 0 4px 12px rgba(0,0,0,0.1); object-fit: cover;" />
+                        </div>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 12px; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+                    <button type="submit" class="btn-primary" style="flex: 1; padding: 14px; font-size: 1.1rem; font-weight: 600; border-radius: 8px; background: var(--primary); color: white; border: none; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+                        <i class="fas fa-save" style="margin-right: 8px;"></i> Update Subcategory
+                    </button>
+                    <button type="button" onclick="closeEditSubcategoryModal()" class="btn-form" style="flex: 1; padding: 14px; font-size: 1.1rem; font-weight: 600; border-radius: 8px; background: #6b7280; color: white; border: none; cursor: pointer; transition: all 0.2s;">
+                        <i class="fas fa-times" style="margin-right: 8px;"></i> Cancel
+                    </button>
+                </div>
+                <div id="edit_subcategory_msg" class="message" style="margin-top: 1.5rem; padding: 12px; border-radius: 8px;"></div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/admin-frontend/app.js"></script>
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('active');
+        }
+
+        menuToggle?.addEventListener('click', toggleSidebar);
+        overlay?.addEventListener('click', toggleSidebar);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plan Management - OFFER SHOWING ADMIN</title>
+    <link rel="stylesheet" href="/admin-frontend/styles.css" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .plan-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--card-radius);
+            padding: 1.5rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .plan-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0.5rem 0;
+        }
+
+        .plan-features {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .plan-features li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .plan-features li i {
+            color: var(--success);
+        }
+    </style>
+</head>
+
+<body class="dashboard-page">
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="dashboard-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-text">OFFER SHOWING</div>
+            </div>
+            <nav class="sidebar-menu">
+                <div class="menu-header">Main</div>
+                <a href="dashboard.html" class="menu-item">
+                    <span class="menu-icon"><i class="fas fa-chart-pie"></i></span> Overview
+                </a>
+                <div class="menu-header">Companies</div>
+                <a href="company_list.html" class="menu-item">
+                    <span class="menu-icon"><i class="fas fa-list"></i></span> All Companies
+                </a>
+                <a href="company_add.html" class="menu-item">
+                    <span class="menu-icon"><i class="fas fa-plus-circle"></i></span> Register Company
+                </a>
+                <a href="company_registrations.html" class="menu-item">
+                    <span class="menu-icon"><i class="fas fa-file-signature"></i></span> Requests
+                </a>
+                <div class="menu-header">Subscriptions</div>
+                <a href="subscription_plans.html" class="menu-item active">
+                    <span class="menu-icon"><i class="fas fa-gem"></i></span> Plan Management
+                </a>
+                <a href="subscription_assign.html" class="menu-item">
+                    <span class="menu-icon"><i class="fas fa-user-check"></i></span> Assign Plans
+                </a>
+                <div class="menu-header">Content</div>
+                <a href="categories.html" class="menu-item">
+                    <span class="menu-icon"><i class="fas fa-tags"></i></span> Categories
+                </a>
+            </nav>
+            <div class="user-profile-section">
+                <button id="logout" class="logout-btn">
+                    <span><i class="fas fa-sign-out-alt"></i> Log Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="header-bar">
+                <div style="display: flex; align-items: center;">
+                    <button class="mobile-menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+                    <h1 class="page-title">Subscription Plans</h1>
+                </div>
+                <button class="btn-primary" onclick="loadPlans()" style="width:auto; padding:0.5rem 1rem;">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+            </header>
+
+            <div class="page-content fade-in">
+                <div class="management-grid grid-1-1">
+                    <!-- Plan Form Column -->
+                    <div style="display:flex; flex-direction:column; gap:2rem;">
+                        <div class="manage-card">
+                            <h3><span id="planFormTitle">Create New Plan</span></h3>
+                            <form id="createPlanForm">
+                                <input type="hidden" id="p_id" value="" />
+                                <div class="form-group">
+                                    <label>Plan Name</label>
+                                    <input type="text" id="p_name" class="form-control" placeholder="e.g. Gold Tier"
+                                        required />
+                                </div>
+                                <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+                                    <div class="form-group" style="flex:1; min-width:140px;">
+                                        <label>Price (USD)</label>
+                                        <input type="text" id="p_price" class="form-control" placeholder="29.99"
+                                            required />
+                                    </div>
+                                    <div class="form-group" style="flex:1; min-width:140px;">
+                                        <label>Validity (Days)</label>
+                                        <input type="number" id="p_validity" class="form-control" value="30" required />
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Limits</label>
+                                    <div class="stats-container" style="gap:1rem; margin:0;">
+                                        <div>
+                                            <small
+                                                style="color:var(--text-muted); display:block; margin-bottom:4px;">Offers</small>
+                                            <input type="number" id="p_max" class="form-control" value="10" required />
+                                        </div>
+                                        <div>
+                                            <small
+                                                style="color:var(--text-muted); display:block; margin-bottom:4px;">Reels</small>
+                                            <input type="number" id="p_max_reels" class="form-control" value="5"
+                                                required />
+                                        </div>
+                                        <div>
+                                            <small
+                                                style="color:var(--text-muted); display:block; margin-bottom:4px;">Branches</small>
+                                            <input type="number" id="p_max_branches" class="form-control" value="1"
+                                                required />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div style="display:flex; gap:10px; margin-top:1.5rem;">
+                                    <button type="submit" class="btn-primary" id="planFormBtn" style="flex:2;">Create
+                                        Plan</button>
+                                    <button type="button" class="btn-primary" id="cancelEditBtn"
+                                        style="display:none; background:var(--secondary); flex:1;"
+                                        onclick="cancelEdit()">Cancel</button>
+                                </div>
+                                <div id="planMsg" class="message" style="margin-top:1rem; text-align:center;"></div>
+                            </form>
+                        </div>
+
+                        <!-- Analytics Card -->
+                        <div class="manage-card">
+                            <h3><i class="fas fa-chart-bar"></i> Plan Distribution Analytics</h3>
+                            <div style="height: 250px; padding: 1rem;">
+                                <canvas id="planDistChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Plans List Column -->
+                    <div class="manage-card">
+                        <div
+                            style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                            <h3 style="margin:0;">Active Service Plans</h3>
+                            <select class="form-control" id="planStatusFilter" style="width: auto; margin:0;">
+                                <option value="all">All Status</option>
+                                <option value="active">Active Only</option>
+                                <option value="inactive">Inactive Only</option>
+                            </select>
+                        </div>
+                        <div id="plansList" style="max-height: 800px; overflow-y: auto;">Loading...</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/admin-frontend/app.js"></script>
+    <script>
+        const token = localStorage.getItem('d4d_token');
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('open');
+            overlay.style.display = sidebar.classList.contains('open') ? 'block' : 'none';
+        }
+        menuToggle?.addEventListener('click', toggleSidebar);
+        overlay?.addEventListener('click', toggleSidebar);
+
+        async function loadPlans() {
+            const container = document.getElementById('plansList');
+            container.innerHTML = '<div style="text-align:center; padding:2rem;"><i class="fas fa-spinner fa-spin fa-2x"></i></div>';
+            try {
+                const res = await fetch('/admin/subscription-plans', { headers: { Authorization: 'Bearer ' + token } });
+                const plans = await res.json();
+                renderPlans(plans);
+                loadAnalytics();
+            } catch (e) { container.innerHTML = 'Error loading plans'; }
+        }
+
+        async function loadAnalytics() {
+            try {
+                const res = await fetch('/admin/analytics/subscription-distribution', { headers: { Authorization: 'Bearer ' + token } });
+                const data = await res.json();
+                const ctx = document.getElementById('planDistChart').getContext('2d');
+                if (window.distChart) window.distChart.destroy();
+                window.distChart = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: data.map(d => d.name),
+                        datasets: [{
+                            label: 'Active Companies',
+                            data: data.map(d => d.count),
+                            backgroundColor: '#d4af37',
+                            borderRadius: 8,
+                            barThickness: 30
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.05)' }, ticks: { stepSize: 1 } },
+                            x: { grid: { display: false } }
+                        }
+                    }
+                });
+            } catch (e) { }
+        }
+
+        function renderPlans(plans) {
+            const container = document.getElementById('plansList');
+            const filter = document.getElementById('planStatusFilter').value;
+            let html = '<div style="display:flex; flex-direction:column; gap:1.5rem;">';
+            plans.forEach(plan => {
+                if (filter !== 'all' && (filter === 'active' ? !plan.is_active : plan.is_active)) return;
+                html += `
+                    <div class="plan-card">
+                        <div style="display:flex; justify-content:space-between; align-items:start;">
+                            <h3 style="margin:0; border:none; padding:0;">${plan.name}</h3>
+                            <span class="status-badge ${plan.is_active ? 'status-active' : 'status-pending'}">${plan.is_active ? 'Active' : 'Inactive'}</span>
+                        </div>
+                        <div class="plan-price">${plan.price === 'Free' ? 'Free' : '$' + plan.price}</div>
+                        <ul class="plan-features">
+                            <li><i class="fas fa-check"></i> ${plan.max_offers} Offers Limit</li>
+                            <li><i class="fas fa-check"></i> ${plan.max_reels} Reels Limit</li>
+                            <li><i class="fas fa-check"></i> ${plan.max_branches} Branches Limit</li>
+                            <li><i class="fas fa-clock"></i> Valid for ${plan.validity_days} Days</li>
+                        </ul>
+                        <div style="display:flex; gap:0.5rem; justify-content:flex-end; margin-top:1rem;">
+                            <button class="btn-primary" style="padding:0.4rem 1rem; width:auto; background:var(--bg-input); color:var(--text-main); border:1px solid var(--border-color);" onclick="editPlan(${plan.id})">Edit</button>
+                            <button class="btn-primary" style="width:auto; padding:0.4rem 1rem; background:${plan.is_active ? 'var(--error)' : 'var(--success)'};" onclick="togglePlan(${plan.id}, ${!plan.is_active})">${plan.is_active ? 'Disable' : 'Enable'}</button>
+                        </div>
+                    </div>`;
+            });
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        document.getElementById('planStatusFilter').addEventListener('change', loadPlans);
+
+        document.getElementById('createPlanForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('p_id').value;
+            const data = {
+                name: document.getElementById('p_name').value,
+                price: document.getElementById('p_price').value,
+                validity_days: parseInt(document.getElementById('p_validity').value),
+                max_offers: parseInt(document.getElementById('p_max').value),
+                max_reels: parseInt(document.getElementById('p_max_reels').value),
+                max_branches: parseInt(document.getElementById('p_max_branches').value),
+                is_active: true
+            };
+            try {
+                const url = id ? `/admin/subscription-plans/${id}` : '/admin/subscription-plans';
+                const res = await fetch(url, {
+                    method: id ? 'PUT' : 'POST',
+                    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+                    body: JSON.stringify(data)
+                });
+                if (!res.ok) throw new Error();
+                loadPlans();
+                cancelEdit();
+            } catch (e) { alert('Error saving plan'); }
+        });
+
+        async function editPlan(id) {
+            const res = await fetch(`/admin/subscription-plans/${id}`, { headers: { Authorization: 'Bearer ' + token } });
+            const p = await res.json();
+            document.getElementById('p_id').value = p.id;
+            document.getElementById('p_name').value = p.name;
+            document.getElementById('p_price').value = p.price;
+            document.getElementById('p_validity').value = p.validity_days;
+            document.getElementById('p_max').value = p.max_offers;
+            document.getElementById('p_max_reels').value = p.max_reels;
+            document.getElementById('p_max_branches').value = p.max_branches;
+            document.getElementById('planFormTitle').textContent = "Edit Plan Details";
+            document.getElementById('planFormBtn').textContent = "Save Changes";
+            document.getElementById('cancelEditBtn').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function cancelEdit() {
+            document.getElementById('createPlanForm').reset();
+            document.getElementById('p_id').value = '';
+            document.getElementById('planFormTitle').textContent = "Create New Plan";
+            document.getElementById('planFormBtn').textContent = "Create Plan";
+            document.getElementById('cancelEditBtn').style.display = 'none';
+        }
+
+        async function togglePlan(id, active) {
+            await fetch(`/admin/subscription-plans/${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+                body: JSON.stringify({ is_active: active })
+            });
+            loadPlans();
+        }
+
+        loadPlans();
+    </script>
+</body>
+
+</html>

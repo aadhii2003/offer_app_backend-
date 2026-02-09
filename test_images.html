@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image URL Test</title>
+</head>
+<body>
+    <h1>Testing Image URLs</h1>
+    
+    <h2>Direct Database URL (with static prefix)</h2>
+    <img src="/static/uploads/offers/47c8e8c87f2b4cb09f4211ff2c1bfd3c.jpg" alt="Test Image" style="max-width: 300px;">
+    
+    <h2>Fallback Placeholder</h2>
+    <img src="/static/uploads/offers/placeholder-offer.jpg" alt="Placeholder" style="max-width: 300px;">
+    
+    <p>If images don't load, check:</p>
+    <ul>
+        <li>File exists at ./static/uploads/offers/</li>
+        <li>Static file serving is configured correctly</li>
+        <li>No CORS issues</li>
+    </ul>
+</body>
+</html>

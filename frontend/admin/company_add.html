@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Company - OFFER SHOWING ADMIN</title>
+    <link rel="stylesheet" href="/admin-frontend/styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- Mobile Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-text">OFFER SHOWING</div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <div class="menu-header">Main</div>
+                <a href="dashboard.html" class="menu-item" id="menu-dashboard">
+                    <span class="menu-icon"><i class="fas fa-chart-pie"></i></span> Overview
+                </a>
+
+                <div class="menu-header">Companies</div>
+                <a href="company_list.html" class="menu-item" id="menu-companies-list">
+                    <span class="menu-icon"><i class="fas fa-list"></i></span> All Companies
+                </a>
+                <a href="company_add.html" class="menu-item active" id="menu-companies-add">
+                    <span class="menu-icon"><i class="fas fa-plus-circle"></i></span> Register Company
+                </a>
+                <a href="company_registrations.html" class="menu-item" id="menu-registrations">
+                    <span class="menu-icon"><i class="fas fa-file-signature"></i></span> Requests
+                </a>
+
+                <div class="menu-header">Subscriptions</div>
+                <a href="subscription_plans.html" class="menu-item" id="menu-subs-plans">
+                    <span class="menu-icon"><i class="fas fa-gem"></i></span> Plan Management
+                </a>
+                <a href="subscription_assign.html" class="menu-item" id="menu-subs-assign">
+                    <span class="menu-icon"><i class="fas fa-user-check"></i></span> Assign Plans
+                </a>
+
+                <div class="menu-header">Content</div>
+                <a href="categories.html" class="menu-item" id="menu-categories">
+                    <span class="menu-icon"><i class="fas fa-tags"></i></span> Categories
+                </a>
+            </nav>
+
+            <div class="user-profile-section">
+                <button id="logout" class="logout-btn">
+                    <span><i class="fas fa-sign-out-alt"></i> Log Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="header-bar">
+                <div style="display: flex; align-items: center;">
+                    <button class="mobile-menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+                    <h1 class="page-title">Register New Company</h1>
+                </div>
+
+                <div class="user-info">
+                    <div style="text-align: right; display: none; margin-right: 10px;" class="d-md-block">
+                        <div style="font-size: 0.9rem; font-weight: 500;">admin@d4d.com</div>
+                        <div style="font-size: 0.75rem; color: var(--success);">Online</div>
+                    </div>
+                    <div class="user-avatar">AD</div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content fade-in">
+                <div class="management-grid grid-1-1">
+                    <!-- Registration Form -->
+                    <div class="manage-card">
+                        <h3><i class="fas fa-plus-circle" style="color:var(--primary); margin-right:10px;"></i> Company
+                            Information</h3>
+                        <p style="color:var(--text-muted); margin-bottom: 2rem;">Fill in the details below to create a
+                            login account and company profile.</p>
+
+                        <form id="regForm">
+                            <div class="form-group">
+                                <label style="display:block; margin-bottom:8px; font-weight:500;">Company Name</label>
+                                <input type="text" id="c_name" class="form-control"
+                                    placeholder="Enter company legal name" required>
+                            </div>
+                            <div class="form-group">
+                                <label style="display:block; margin-bottom:8px; font-weight:500;">Login Email</label>
+                                <input type="email" id="c_email" class="form-control" placeholder="email@company.com"
+                                    required>
+                            </div>
+                            <div class="form-group">
+                                <label style="display:block; margin-bottom:8px; font-weight:500;">Access
+                                    Password</label>
+                                <input type="password" id="c_pass" class="form-control" placeholder="••••••••" required>
+                            </div>
+
+                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                                <div class="form-group">
+                                    <label style="display:block; margin-bottom:8px; font-weight:500;">Country</label>
+                                    <select id="c_country" class="form-control" required>
+                                        <option value="">Select Country</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label style="display:block; margin-bottom:8px; font-weight:500;">City</label>
+                                    <select id="c_city" class="form-control" required disabled>
+                                        <option value="">Select City</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div style="margin-top:2rem;">
+                                <button type="submit" class="btn-primary" style="height:50px; font-size:1.1rem;">
+                                    <i class="fas fa-user-plus" style="margin-right:10px;"></i> Create Company Account
+                                </button>
+                            </div>
+                            <div id="regMsg" class="message" style="margin-top:1.5rem; text-align:center;"></div>
+                        </form>
+                    </div>
+
+                    <!-- Analytics Section -->
+                    <div style="display:flex; flex-direction:column; gap:2rem;">
+                        <div class="manage-card">
+                            <h3><i class="fas fa-chart-line"></i> Registration Trends</h3>
+                            <div style="height: 250px; padding: 1rem;">
+                                <canvas id="regTrendChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="manage-card">
+                            <h3><i class="fas fa-tasks"></i> Request Summary</h3>
+                            <div id="regSummary" style="padding:1rem;">
+                                <div
+                                    style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; text-align:center;">
+                                    <div style="background:var(--bg-input); padding:1rem; border-radius:12px;">
+                                        <div id="totalRegs"
+                                            style="font-size:1.8rem; font-weight:700; color:var(--primary);">0</div>
+                                        <div style="font-size:0.8rem; color:var(--text-muted);">Total Applications</div>
+                                    </div>
+                                    <div style="background:var(--bg-input); padding:1rem; border-radius:12px;">
+                                        <div id="pendingRegsStat"
+                                            style="font-size:1.8rem; font-weight:700; color:var(--warning);">0</div>
+                                        <div style="font-size:0.8rem; color:var(--text-muted);">Pending Review</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/admin-frontend/app.js"></script>
+    <script>
+        const token = localStorage.getItem('d4d_token');
+        if (!token) window.location.href = '/admin-frontend/';
+
+        async function loadRegStats() {
+            try {
+                console.log('Fetching registration stats...');
+                const res = await fetch('/admin/analytics/registration-stats', {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                const data = await res.json();
+                console.log('Stats received:', data);
+
+                document.getElementById('totalRegs').textContent = data.total || 0;
+                document.getElementById('pendingRegsStat').textContent = (data.status_breakdown && data.status_breakdown.pending) || 0;
+
+                const ctx = document.getElementById('regTrendChart').getContext('2d');
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: data.trend.map(d => d.date.split('-').slice(1).join('/')),
+                        datasets: [{
+                            label: 'Applications',
+                            data: data.trend.map(d => d.count),
+                            borderColor: '#d4af37',
+                            backgroundColor: 'rgba(212, 175, 55, 0.1)',
+                            fill: true,
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.05)' }, ticks: { stepSize: 1 } },
+                            x: { grid: { display: false } }
+                        }
+                    }
+                });
+            } catch (e) {
+                console.error('Error loading stats:', e);
+            }
+        }
+
+        loadRegStats();
+
+        // Mobile menu logic
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('open');
+            overlay.style.display = sidebar.classList.contains('open') ? 'block' : 'none';
+        }
+
+        menuToggle?.addEventListener('click', toggleSidebar);
+        overlay?.addEventListener('click', toggleSidebar);
+
+        // Load countries and cities from API
+        async function loadCountries() {
+            try {
+                const res = await fetch('/users/countries');
+                const countries = await res.json();
+                
+                const countrySelect = document.getElementById('c_country');
+                countrySelect.innerHTML = '<option value="">Select Country</option>';
+                
+                countries.forEach(country => {
+                    const option = document.createElement('option');
+                    option.value = country.id;
+                    option.textContent = country.name;
+                    countrySelect.appendChild(option);
+                });
+            } catch (error) {
+                console.error('Error loading countries:', error);
+            }
+        }
+
+        async function loadCities(countryId) {
+            try {
+                const res = await fetch(`/users/cities?country_id=${countryId}`);
+                const cities = await res.json();
+                
+                const citySelect = document.getElementById('c_city');
+                citySelect.innerHTML = '<option value="">Select City</option>';
+                
+                if (cities.length > 0) {
+                    citySelect.disabled = false;
+                    cities.forEach(city => {
+                        const option = document.createElement('option');
+                        option.value = city.id;
+                        option.textContent = city.name;
+                        citySelect.appendChild(option);
+                    });
+                } else {
+                    citySelect.disabled = true;
+                }
+            } catch (error) {
+                console.error('Error loading cities:', error);
+            }
+        }
+
+        // Initialize countries dropdown on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCountries();
+        });
+
+        document.getElementById('c_country').addEventListener('change', function () {
+            const countryId = this.value;
+            const citySelect = document.getElementById('c_city');
+            citySelect.innerHTML = '<option value="">Select City</option>';
+            
+            if (countryId) {
+                loadCities(countryId);
+            } else {
+                citySelect.disabled = true;
+            }
+        });
+
+        document.getElementById('regForm').addEventListener('submit', async e => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const msg = document.getElementById('regMsg');
+            btn.disabled = true;
+            msg.textContent = '';
+            msg.className = 'message';
+
+            const payload = {
+                name: document.getElementById('c_name').value.trim(),
+                email: document.getElementById('c_email').value.trim(),
+                password: document.getElementById('c_pass').value,
+                country: document.getElementById('c_country').options[document.getElementById('c_country').selectedIndex].text,
+                city: document.getElementById('c_city').options[document.getElementById('c_city').selectedIndex].text,
+                country_id: parseInt(document.getElementById('c_country').value),
+                city_id: parseInt(document.getElementById('c_city').value)
+            };
+
+            try {
+                const res = await fetch('/admin/register-company', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.detail || 'Failed');
+
+                msg.textContent = 'Company registered successfully!';
+                msg.className = 'message success show';
+                e.target.reset();
+                setTimeout(() => { window.location.href = 'company_list.html'; }, 1500);
+            } catch (err) {
+                msg.textContent = err.message;
+                msg.className = 'message error show';
+            } finally {
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+
+</html>

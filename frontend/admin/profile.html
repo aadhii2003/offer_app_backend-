@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - Offer Showing Admin</title>
+  <link rel="stylesheet" href="/admin-frontend/styles.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .profile-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      padding: 1.5rem;
+      background: var(--bg-card);
+      border-radius: var(--card-radius);
+      border: 1px solid var(--border-color);
+    }
+    
+    .profile-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: var(--text-inverted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      font-weight: 700;
+      position: relative;
+    }
+    
+    .avatar-edit-overlay {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      background: var(--primary);
+      color: white;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+    
+    .profile-info h2 {
+      margin: 0 0 0.5rem 0;
+      color: var(--text-main);
+    }
+    
+    .profile-role {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .profile-stats {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    
+    .stat-item {
+      text-align: center;
+    }
+    
+    .stat-number {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    
+    .profile-section {
+      background: var(--bg-card);
+      border-radius: var(--card-radius);
+      border: 1px solid var(--border-color);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    @media (max-width: 768px) {
+      .profile-header {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      
+      .profile-stats {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+    
+    /* Toggle Switch Styles */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 24px;
+    }
+    
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: .4s;
+      border-radius: 24px;
+    }
+    
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+    
+    input:checked + .slider {
+      background-color: var(--primary);
+    }
+    
+    input:checked + .slider:before {
+      transform: translateX(26px);
+    }
+  </style>
+</head>
+
+<body class="dashboard-page">
+
+  <!-- Mobile Overlay -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-text">OFFER SHOWING</div>
+      </div>
+
+      <nav class="sidebar-menu">
+        <div class="menu-header">Main</div>
+        <a href="dashboard.html" class="menu-item" id="menu-dashboard">
+          <span class="menu-icon"><i class="fas fa-chart-pie"></i></span> Overview
+        </a>
+
+        <div class="menu-header">Companies</div>
+        <a href="company_list.html" class="menu-item" id="menu-companies-list">
+          <span class="menu-icon"><i class="fas fa-list"></i></span> All Companies
+        </a>
+        <a href="company_add.html" class="menu-item" id="menu-companies-add">
+          <span class="menu-icon"><i class="fas fa-plus-circle"></i></span> Register Company
+        </a>
+        <a href="company_registrations.html" class="menu-item" id="menu-registrations">
+          <span class="menu-icon"><i class="fas fa-file-signature"></i></span> Requests
+        </a>
+
+        <div class="menu-header">Subscriptions</div>
+        <a href="subscription_plans.html" class="menu-item" id="menu-subs-plans">
+          <span class="menu-icon"><i class="fas fa-gem"></i></span> Plan Management
+        </a>
+        <a href="subscription_assign.html" class="menu-item" id="menu-subs-assign">
+          <span class="menu-icon"><i class="fas fa-user-check"></i></span> Assign Plans
+        </a>
+
+        <div class="menu-header">Content</div>
+        <a href="categories.html" class="menu-item" id="menu-categories">
+          <span class="menu-icon"><i class="fas fa-tags"></i></span> Categories
+        </a>
+        
+        <a href="profile.html" class="menu-item active" id="menu-profile">
+          <span class="menu-icon"><i class="fas fa-user"></i></span> Profile
+        </a>
+      </nav>
+
+      <div class="user-profile-section">
+        <button id="logout" class="logout-btn">
+          <span><i class="fas fa-sign-out-alt"></i> Log Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Header -->
+      <header class="header-bar">
+        <div style="display: flex; align-items: center;">
+          <button class="mobile-menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+          <h1 class="page-title">My Profile</h1>
+        </div>
+
+        <div class="user-info">
+          <div style="text-align: right; margin-right: 10px;" class="d-md-block">
+            <div style="font-size: 0.9rem; font-weight: 500;">admin@d4d.com</div>
+            <div style="font-size: 0.75rem; color: var(--success);">Online</div>
+          </div>
+          <a href="profile.html" style="text-decoration: none; color: inherit;">
+            <div class="user-avatar">AD</div>
+          </a>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <div class="page-content fade-in">
+        <div class="profile-container">
+          
+          <!-- Profile Header -->
+          <div class="profile-header">
+            <div class="profile-avatar">
+              <span id="avatarInitials">AD</span>
+              <div class="avatar-edit-overlay" id="editAvatar">
+                <i class="fas fa-camera"></i>
+              </div>
+            </div>
+            <div class="profile-info">
+              <h2 id="userName">Admin User</h2>
+              <div class="profile-role" id="userRole">Super Administrator</div>
+              <div style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                <i class="fas fa-envelope" style="margin-right: 5px;"></i>
+                <span id="userEmail">admin@d4d.com</span>
+              </div>
+              <div class="profile-stats">
+                <div class="stat-item">
+                  <div class="stat-number" id="totalCompanies">0</div>
+                  <div class="stat-label">Companies</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-number" id="totalSubscriptions">0</div>
+                  <div class="stat-label">Subscriptions</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-number" id="totalCategories">0</div>
+                  <div class="stat-label">Categories</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Personal Information -->
+          <div class="profile-section">
+            <h3 class="section-title"><i class="fas fa-user-edit" style="margin-right: 10px;"></i>Personal Information</h3>
+            <form id="profileForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>First Name</label>
+                  <input type="text" id="firstName" class="form-control" placeholder="First Name">
+                </div>
+                <div class="form-group">
+                  <label>Last Name</label>
+                  <input type="text" id="lastName" class="form-control" placeholder="Last Name">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Email Address</label>
+                  <input type="email" id="email" class="form-control" placeholder="Email Address">
+                </div>
+                <div class="form-group">
+                  <label>Phone Number</label>
+                  <input type="tel" id="phone" class="form-control" placeholder="Phone Number">
+                </div>
+              </div>
+              <button type="submit" class="btn-primary" style="width: auto; padding: 0.8rem 2rem;">
+                <i class="fas fa-save"></i> Save Changes
+              </button>
+            </form>
+          </div>
+
+          <!-- Security Settings -->
+          <div class="profile-section">
+            <h3 class="section-title"><i class="fas fa-lock" style="margin-right: 10px;"></i>Security Settings</h3>
+            <form id="securityForm">
+              <div class="form-group">
+                <label>Current Password</label>
+                <input type="password" id="currentPassword" class="form-control" placeholder="Current Password">
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>New Password</label>
+                  <input type="password" id="newPassword" class="form-control" placeholder="New Password">
+                </div>
+                <div class="form-group">
+                  <label>Confirm New Password</label>
+                  <input type="password" id="confirmPassword" class="form-control" placeholder="Confirm New Password">
+                </div>
+              </div>
+              <button type="submit" class="btn-primary" style="background: var(--success); width: auto; padding: 0.8rem 2rem;">
+                <i class="fas fa-key"></i> Update Password
+              </button>
+            </form>
+          </div>
+
+          <!-- Account Activity -->
+          <div class="profile-section">
+            <h3 class="section-title"><i class="fas fa-history" style="margin-right: 10px;"></i>Recent Activity</h3>
+            <div id="activityList" class="items-list">
+              <div style="text-align: center; padding: 2rem; color: var(--text-muted);">
+                <i class="fas fa-spinner fa-spin"></i> Loading activity...
+              </div>
+            </div>
+          </div>
+
+          <!-- Notification Settings -->
+          <div class="profile-section">
+            <h3 class="section-title"><i class="fas fa-bell" style="margin-right: 10px;"></i>Notification Preferences</h3>
+            <div style="display: grid; gap: 1rem;">
+              <div class="item" style="padding: 1rem;">
+                <div class="item-info">
+                  <div class="item-name">Email Notifications</div>
+                  <div class="item-details">Receive email alerts for important updates</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="emailNotifications" checked>
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="item" style="padding: 1rem;">
+                <div class="item-info">
+                  <div class="item-name">Push Notifications</div>
+                  <div class="item-details">Browser notifications for real-time updates</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="pushNotifications" checked>
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="item" style="padding: 1rem;">
+                <div class="item-info">
+                  <div class="item-name">Weekly Reports</div>
+                  <div class="item-details">Receive weekly analytics summaries</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="weeklyReports">
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Account Preferences -->
+          <div class="profile-section">
+            <h3 class="section-title"><i class="fas fa-cog" style="margin-right: 10px;"></i>Account Preferences</h3>
+            <div class="form-group">
+              <label>Language</label>
+              <select class="form-control" id="language">
+                <option value="en">English</option>
+                <option value="es">Spanish</option>
+                <option value="fr">French</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Timezone</label>
+              <select class="form-control" id="timezone">
+                <option value="UTC">UTC</option>
+                <option value="EST">Eastern Time</option>
+                <option value="PST">Pacific Time</option>
+                <option value="IST">India Standard Time</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Date Format</label>
+              <select class="form-control" id="dateFormat">
+                <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+                <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+                <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+              </select>
+            </div>
+            <button type="button" id="savePreferences" class="btn-primary" style="width: auto; padding: 0.8rem 2rem;">
+              <i class="fas fa-save"></i> Save Preferences
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Sidebar Toggle Logic
+    const menuToggle = document.getElementById('menuToggle');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+
+    function toggleSidebar() {
+      sidebar.classList.toggle('open');
+      if (sidebar.classList.contains('open')) {
+        overlay.style.display = 'block';
+        overlay.classList.add('active');
+      } else {
+        overlay.style.display = 'none';
+        overlay.classList.remove('active');
+      }
+    }
+
+    menuToggle?.addEventListener('click', toggleSidebar);
+    overlay?.addEventListener('click', toggleSidebar);
+
+    // Profile Logic
+    document.addEventListener('DOMContentLoaded', function() {
+      const token = localStorage.getItem('d4d_token');
+      if (!token) {
+        window.location.href = '/admin-frontend/';
+        return;
+      }
+
+      // Logout handler
+      document.getElementById('logout').addEventListener('click', () => {
+        localStorage.clear();
+        window.location.href = '/admin-frontend/';
+      });
+
+      // Load all profile data
+      loadProfileData();
+      loadActivity();
+      loadPreferences();
+      loadNotificationPreferences();
+    });
+
+    async function loadProfileData() {
+      try {
+        // Simulate loading profile data
+        document.getElementById('userName').textContent = 'Admin User';
+        document.getElementById('userRole').textContent = 'Super Administrator';
+        document.getElementById('userEmail').textContent = 'admin@d4d.com';
+        
+        // Load stats
+        loadStats();
+      } catch (error) {
+        console.error('Error loading profile:', error);
+      }
+    }
+
+    async function loadStats() {
+      try {
+        // Simulate API calls for stats
+        document.getElementById('totalCompanies').textContent = '24';
+        document.getElementById('totalSubscriptions').textContent = '18';
+        document.getElementById('totalCategories').textContent = '12';
+      } catch (error) {
+        console.error('Error loading stats:', error);
+      }
+    }
+
+    async function loadActivity() {
+      try {
+        const activityList = document.getElementById('activityList');
+        // Simulate recent activity
+        const activities = [
+          { action: 'Logged in', time: '2 hours ago', icon: 'fa-sign-in-alt' },
+          { action: 'Created new company', time: '1 day ago', icon: 'fa-building' },
+          { action: 'Updated subscription plan', time: '2 days ago', icon: 'fa-gem' },
+          { action: 'Added new category', time: '3 days ago', icon: 'fa-tags' }
+        ];
+
+        activityList.innerHTML = activities.map(activity => `
+          <div class="item">
+            <div class="item-info">
+              <div class="item-name">
+                <i class="fas ${activity.icon}" style="margin-right: 8px; color: var(--primary);"></i>
+                ${activity.action}
+              </div>
+              <div class="item-details">${activity.time}</div>
+            </div>
+          </div>
+        `).join('');
+      } catch (error) {
+        document.getElementById('activityList').innerHTML = 
+          '<div style="text-align: center; padding: 2rem; color: var(--text-muted);">No activity found</div>';
+      }
+    }
+
+    // Form submissions
+    document.getElementById('profileForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Profile updated successfully!');
+    });
+
+    document.getElementById('securityForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const newPassword = document.getElementById('newPassword').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      
+      if (newPassword !== confirmPassword) {
+        alert('Passwords do not match!');
+        return;
+      }
+      
+      alert('Password updated successfully!');
+      this.reset();
+    });
+
+    // Preferences save button
+    document.getElementById('savePreferences').addEventListener('click', function() {
+      const language = document.getElementById('language').value;
+      const timezone = document.getElementById('timezone').value;
+      const dateFormat = document.getElementById('dateFormat').value;
+      
+      // Save preferences (would connect to backend in real implementation)
+      localStorage.setItem('admin_language', language);
+      localStorage.setItem('admin_timezone', timezone);
+      localStorage.setItem('admin_dateFormat', dateFormat);
+      
+      alert('Preferences saved successfully!');
+    });
+
+    // Load saved preferences
+    function loadPreferences() {
+      const savedLanguage = localStorage.getItem('admin_language') || 'en';
+      const savedTimezone = localStorage.getItem('admin_timezone') || 'UTC';
+      const savedDateFormat = localStorage.getItem('admin_dateFormat') || 'MM/DD/YYYY';
+      
+      document.getElementById('language').value = savedLanguage;
+      document.getElementById('timezone').value = savedTimezone;
+      document.getElementById('dateFormat').value = savedDateFormat;
+    }
+
+    // Notification toggles
+    document.querySelectorAll('.switch input').forEach(switchEl => {
+      switchEl.addEventListener('change', function() {
+        const settingName = this.id;
+        const isEnabled = this.checked;
+        
+        // Save notification preference
+        localStorage.setItem(`notification_${settingName}`, isEnabled);
+      });
+    });
+
+    // Load notification preferences
+    function loadNotificationPreferences() {
+      const notificationSettings = ['emailNotifications', 'pushNotifications', 'weeklyReports'];
+      
+      notificationSettings.forEach(setting => {
+        const savedValue = localStorage.getItem(`notification_${setting}`);
+        if (savedValue !== null) {
+          document.getElementById(setting).checked = savedValue === 'true';
+        }
+      });
+    }
+
+    // Avatar edit functionality
+    document.getElementById('editAvatar').addEventListener('click', function() {
+      alert('Avatar upload functionality would be implemented here');
+    });
+  </script>
+</body>
+
+</html>

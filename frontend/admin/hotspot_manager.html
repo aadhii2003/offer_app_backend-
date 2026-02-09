@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotspot Manager - OFFER SHOWING</title>
+  <link rel="stylesheet" href="/admin-frontend/styles.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .hotspot-editor-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 1.5rem;
+      height: calc(100vh - 160px);
+    }
+
+    .image-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--card-radius);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .image-viewport {
+      flex: 1;
+      position: relative;
+      overflow: auto;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      background: #0a0a0a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .hotspot-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+
+    .hotspot-zone {
+      position: absolute;
+      border: 2px dashed var(--primary);
+      background: rgba(212, 175, 55, 0.2);
+      pointer-events: auto;
+      transition: all 0.2s;
+    }
+
+    .hotspot-zone.selected {
+      border: 2px solid #ffffff;
+      background: rgba(212, 175, 55, 0.4);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+      z-index: 10;
+    }
+
+    .tools-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--card-radius);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .hotspot-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 0.75rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .hotspot-item:hover {
+      border-color: var(--primary);
+      transform: translateX(4px);
+    }
+
+    .hotspot-item.selected {
+      border-color: var(--primary);
+      background: rgba(212, 175, 55, 0.05);
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (max-width: 1100px) {
+      .hotspot-editor-layout {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+
+      .image-viewport {
+        min-height: 500px;
+      }
+    }
+  </style>
+</head>
+
+<body class="dashboard-page">
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="dashboard-container">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-text">OFFER SHOWING</div>
+      </div>
+      <nav class="sidebar-menu">
+        <div class="menu-header">Main</div>
+        <a href="dashboard.html" class="menu-item"><span class="menu-icon"><i class="fas fa-chart-pie"></i></span>
+          Overview</a>
+        <div class="menu-header">Companies</div>
+        <a href="company_list.html" class="menu-item"><span class="menu-icon"><i class="fas fa-list"></i></span> All
+          Companies</a>
+        <a href="company_add.html" class="menu-item"><span class="menu-icon"><i class="fas fa-plus-circle"></i></span>
+          Register Company</a>
+        <a href="company_registrations.html" class="menu-item"><span class="menu-icon"><i
+              class="fas fa-file-signature"></i></span> Requests</a>
+        <div class="menu-header">Subscriptions</div>
+        <a href="subscription_plans.html" class="menu-item"><span class="menu-icon"><i class="fas fa-gem"></i></span>
+          Plan Management</a>
+        <a href="subscription_assign.html" class="menu-item"><span class="menu-icon"><i
+              class="fas fa-user-check"></i></span> Assign Plans</a>
+        <div class="menu-header">Content</div>
+        <a href="categories.html" class="menu-item"><span class="menu-icon"><i class="fas fa-tags"></i></span>
+          Categories</a>
+      </nav>
+      <div class="user-profile-section">
+        <button id="logout" class="logout-btn"><span><i class="fas fa-sign-out-alt"></i> Log Out</span></button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="header-bar">
+        <div style="display: flex; align-items: center;">
+          <button class="mobile-menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+          <div style="display:flex; flex-direction:column;">
+            <a href="javascript:history.back()"
+              style="color:var(--text-muted); font-size:0.8rem; text-decoration:none; margin-bottom:4px; font-weight:600;"><i
+                class="fas fa-chevron-left"></i> GO BACK</a>
+            <h1 class="page-title">Hotspot Tagging</h1>
+          </div>
+        </div>
+      </header>
+
+      <div class="page-content fade-in">
+        <div id="loadingMessage" style="text-align:center; padding:5rem; color:var(--text-muted);">
+          <i class="fas fa-spinner fa-spin fa-3x" style="color:var(--primary); margin-bottom:1rem;"></i>
+          <p>Analyzing offer content...</p>
+        </div>
+
+        <div id="hotspotEditor" class="hotspot-editor-layout" style="display:none;">
+          <div class="image-panel">
+            <div style="margin-bottom:1rem; display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:0.9rem; color:var(--text-muted);"><i class="fas fa-info-circle"></i> Select or
+                create tag zones on the image below</span>
+              <span id="coordDisplay" class="status-badge"
+                style="background:var(--bg-input); color:var(--text-muted); font-family:monospace;">0% , 0%</span>
+            </div>
+            <div class="image-viewport">
+              <div style="position:relative; display:inline-block;">
+                <img id="offerPoster" src="" style="max-width:100%; display:block;"
+                  onclick="handlePosterClickManager(event)">
+                <div class="hotspot-overlay" id="hotspotOverlay"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tools-panel">
+            <h3>Tag Metadata</h3>
+            <form id="hotspotForm" style="margin-bottom: 2rem;">
+              <input type="hidden" id="hotspotId">
+              <div class="form-group">
+                <label>Product Name</label>
+                <input type="text" id="itemName" class="form-control" placeholder="e.g. Rolex Submariner" required>
+              </div>
+              <div class="form-group">
+                <label>Price Display</label>
+                <input type="text" id="itemPrice" class="form-control" placeholder="e.g. $14,500">
+              </div>
+              <div class="form-group">
+                <label>Short Description</label>
+                <textarea id="itemDescription" class="form-control" rows="3"
+                  placeholder="Additional details..."></textarea>
+              </div>
+              <div style="display: flex; gap: 0.75rem; margin-top:1.5rem;">
+                <button type="submit" class="btn-primary" style="flex:2;"><i class="fas fa-check-circle"></i> Save
+                  Tag</button>
+                <button type="button" id="cancelEdit" class="btn-primary"
+                  style="background:var(--secondary); flex:1;"><i class="fas fa-times"></i></button>
+              </div>
+            </form>
+
+            <div style="border-top:1px solid var(--border-color); padding-top:1.5rem;">
+              <h4 style="margin-bottom:1rem; font-size:1rem; display:flex; justify-content:space-between;">
+                <span>Tagged Items</span>
+                <span id="hotspotCount" style="color:var(--primary);">0</span>
+              </h4>
+              <div id="hotspotList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/admin-frontend/app.js"></script>
+  <script>
+    const token = localStorage.getItem('d4d_token');
+    const urlParams = new URLSearchParams(window.location.search);
+    const offerId = urlParams.get('offer_id');
+
+    const menuToggle = document.getElementById('menuToggle');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    function toggleSidebar() {
+      sidebar.classList.toggle('open');
+      overlay.classList.toggle('active');
+    }
+    menuToggle?.addEventListener('click', toggleSidebar);
+    overlay?.addEventListener('click', toggleSidebar);
+
+    let currentHotspots = [];
+    let selectedHotspotId = null;
+    let imageDimensions = { width: 0, height: 0 };
+
+    async function loadData() {
+      try {
+        const res = await fetch(`/admin/offers/${offerId}`, { headers: { Authorization: 'Bearer ' + token } });
+        const offer = await res.json();
+        document.getElementById('loadingMessage').style.display = 'none';
+        document.getElementById('hotspotEditor').style.display = 'grid';
+
+        const img = document.getElementById('offerPoster');
+        img.src = offer.main_poster_url || '/static/placeholder.jpg';
+        img.onload = () => {
+          imageDimensions = { width: img.naturalWidth, height: img.naturalHeight };
+          currentHotspots = offer.hotspots || [];
+          render();
+        };
+      } catch (e) { }
+    }
+
+    function render() {
+      renderOverlay();
+      renderList();
+    }
+
+    function renderOverlay() {
+      const overlay = document.getElementById('hotspotOverlay');
+      overlay.innerHTML = '';
+      currentHotspots.forEach(h => {
+        const el = document.createElement('div');
+        el.className = `hotspot-zone ${h.id == selectedHotspotId ? 'selected' : ''}`;
+        if (h.coords && h.coords.length === 4) {
+          el.style.left = `${(h.coords[0] / imageDimensions.width) * 100}%`;
+          el.style.top = `${(h.coords[1] / imageDimensions.height) * 100}%`;
+          el.style.width = `${(h.coords[2] / imageDimensions.width) * 100}%`;
+          el.style.height = `${(h.coords[3] / imageDimensions.height) * 100}%`;
+        }
+        el.onclick = (e) => { e.stopPropagation(); selectHotspot(h.id); };
+        overlay.appendChild(el);
+      });
+    }
+
+    function renderList() {
+      const list = document.getElementById('hotspotList');
+      document.getElementById('hotspotCount').textContent = currentHotspots.length;
+      list.innerHTML = currentHotspots.map(h => `
+            <div class="hotspot-item ${h.id == selectedHotspotId ? 'selected' : ''}" onclick="selectHotspot(${h.id})">
+                <div style="font-weight:600; margin-bottom:4px;">${h.item_name}</div>
+                <div style="font-size:0.85rem; color:var(--text-muted); display:flex; justify-content:space-between; align-items:center;">
+                    <span>${h.item_price || 'No price'}</span>
+                    <button class="btn-primary" style="width:auto; padding:4px 8px; background:var(--error); font-size:0.75rem;" onclick="deleteHotspot(event, ${h.id})"><i class="fas fa-trash"></i></button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function selectHotspot(id) {
+      selectedHotspotId = id;
+      const h = currentHotspots.find(x => x.id == id);
+      if (h) {
+        document.getElementById('hotspotId').value = h.id;
+        document.getElementById('itemName').value = h.item_name;
+        document.getElementById('itemPrice').value = h.item_price || '';
+        document.getElementById('itemDescription').value = h.item_description || '';
+      }
+      render();
+    }
+
+    function handlePosterClickManager(e) {
+      const rect = e.target.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      document.getElementById('coordDisplay').textContent = `${x.toFixed(1)}% , ${y.toFixed(1)}%`;
+      selectedHotspotId = null;
+      document.getElementById('hotspotForm').reset();
+      document.getElementById('hotspotId').value = '';
+      render();
+    }
+
+    document.getElementById('hotspotForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('hotspotId').value;
+      if (!id) return alert('Please select a hotspot area on the image first.');
+
+      const data = {
+        item_name: document.getElementById('itemName').value,
+        item_price: document.getElementById('itemPrice').value,
+        item_description: document.getElementById('itemDescription').value
+      };
+
+      const res = await fetch(`/admin/hotspots/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+        body: JSON.stringify(data)
+      });
+      if (res.ok) {
+        const idx = currentHotspots.findIndex(x => x.id == id);
+        currentHotspots[idx] = { ...currentHotspots[idx], ...data };
+        render();
+        alert('Tag updated successfully');
+      }
+    };
+
+    async function deleteHotspot(e, id) {
+      e.stopPropagation();
+      if (!confirm('Delete this tag?')) return;
+      const res = await fetch(`/admin/hotspots/${id}`, { method: 'DELETE', headers: { Authorization: 'Bearer ' + token } });
+      if (res.ok) {
+        currentHotspots = currentHotspots.filter(x => x.id != id);
+        if (selectedHotspotId == id) {
+          selectedHotspotId = null;
+          document.getElementById('hotspotForm').reset();
+        }
+        render();
+      }
+    }
+
+    document.getElementById('cancelEdit').onclick = () => {
+      selectedHotspotId = null;
+      document.getElementById('hotspotForm').reset();
+      render();
+    };
+
+    loadData();
+  </script>
+</body>
+
+</html>
